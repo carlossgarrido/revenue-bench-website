@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -128,7 +128,13 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides/sales-compensation-benchmarks-2026</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://revenuebench.io/guides/saas-sales-compensation-benchmarks</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -182,7 +188,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides/account-executive-interview-scorecard</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -212,7 +218,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides/pe-sales-leader-compensation</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -248,7 +254,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/sources</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
