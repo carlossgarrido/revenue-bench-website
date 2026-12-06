@@ -432,7 +432,7 @@
         <h2 style="margin-top:12px;">Get on the bench.</h2>
         <p>We place revenue professionals into vetted, system-led teams, and we set you up to win. Get assessed, get a sales or leadership refresher before you start, and get coached through your first 90 days. The offer is the start of it. The coaching through your first 90 days is what makes it hold.</p>
       </div>
-      <div><a href="#contact" class="btn btn-navy">Join the bench <span class="arrow">&rarr;</span></a></div>
+      <div><a href="#contact" data-intent="bench" class="btn btn-navy">Join the bench <span class="arrow">&rarr;</span></a></div>
     </div>
   </div>
 </section>
@@ -480,6 +480,7 @@
         <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
         <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" placeholder="Company or current employer"></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div class="field" id="linkedinField" hidden><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="linkedin.com/in/yourname"></div>
         <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="The role you're filling, or a line about you."></textarea></div>
         <input type="text" name="company_website" id="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
         <button type="submit" class="btn btn-gold">Send <span class="arrow">&rarr;</span></button>
@@ -548,6 +549,20 @@
     if(!form) return;
     var btn=form.querySelector('button[type="submit"]');
     var note=form.querySelector('.form-note');
+    var intentSel=document.getElementById('intent');
+    var liField=document.getElementById('linkedinField');
+    var msg=document.getElementById('message');
+    function syncIntent(){
+      var bench=intentSel&&intentSel.value==='I want on your bench';
+      if(liField){liField.hidden=!bench;}
+      if(msg){msg.placeholder=bench?'The role you want next, and a line about your track record.':"The role you're filling, or a line about you.";}
+    }
+    if(intentSel){
+      try{if(new URLSearchParams(location.search).get('intent')==='bench'){intentSel.value='I want on your bench';}}catch(e){}
+      intentSel.addEventListener('change',syncIntent);
+      document.querySelectorAll('[data-intent="bench"]').forEach(function(l){l.addEventListener('click',function(){intentSel.value='I want on your bench';syncIntent();});});
+      syncIntent();
+    }
     function collect(){
       return {
         intent:(document.getElementById('intent')||{}).value||'',
@@ -555,13 +570,14 @@
         company:(document.getElementById('company')||{}).value||'',
         email:(document.getElementById('email')||{}).value||'',
         message:(document.getElementById('message')||{}).value||'',
+        linkedin:(document.getElementById('linkedin')||{}).value||'',
         company_website:(document.getElementById('company_website')||{}).value||'',
         source_page:location.pathname
       };
     }
     function mailtoFallback(d){
       var subject='Revenue Bench enquiry: '+d.intent;
-      var body='Intent: '+d.intent+'\nName: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+'\n\n'+d.message;
+      var body='Intent: '+d.intent+'\nName: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+(d.linkedin?'\nLinkedIn: '+d.linkedin:'')+'\n\n'+d.message;
       window.location.href='mailto:carlos.garrido@sandler.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     }
     function showSuccess(){

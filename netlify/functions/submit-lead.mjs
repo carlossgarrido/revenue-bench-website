@@ -44,6 +44,8 @@ async function ensureSchema(sql) {
       created_at TIMESTAMPTZ DEFAULT now()
     )
   `;
+  // Added 2026-12-06: candidates leave a LinkedIn link.
+  await sql`ALTER TABLE revenue_bench_leads ADD COLUMN IF NOT EXISTS linkedin TEXT`;
   schemaReady = true;
 }
 
@@ -59,6 +61,7 @@ async function sendNotification(lead) {
     ['Name', lead.name],
     ['Company', lead.company],
     ['Email', lead.email],
+    ['LinkedIn', lead.linkedin],
     ['Message', lead.message],
     ['Source page', lead.source_page],
   ].filter(([, v]) => v != null && String(v).trim() !== '');
@@ -118,6 +121,7 @@ export default async (req) => {
     company: payload.company || null,
     email: (payload.email || '').trim() || null,
     message: payload.message || null,
+    linkedin: String(payload.linkedin || '').trim().slice(0, 300) || null,
     source_page: payload.source_page || null,
     user_agent: req.headers.get('user-agent') || null,
   };
@@ -133,8 +137,8 @@ export default async (req) => {
       const sql = neon(dbUrl);
       await ensureSchema(sql);
       await sql`
-        INSERT INTO revenue_bench_leads (intent, name, company, email, message, source_page, user_agent)
-        VALUES (${lead.intent}, ${lead.name}, ${lead.company}, ${lead.email}, ${lead.message}, ${lead.source_page}, ${lead.user_agent})
+        INSERT INTO revenue_bench_leads (intent, name, company, email, message, linkedin, source_page, user_agent)
+        VALUES (${lead.intent}, ${lead.name}, ${lead.company}, ${lead.email}, ${lead.message}, ${lead.linkedin}, ${lead.source_page}, ${lead.user_agent})
       `;
       dbOK = true;
     } catch (err) {
