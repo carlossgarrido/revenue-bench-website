@@ -1,5 +1,14 @@
 # Revenue Bench — Email + Lead Capture Setup
 
+> **Inbound moved to Google Workspace on 2026-12-06.** The root MX is now `smtp.google.com`
+> (priority 1) and the Resend inbound MX (`inbound-smtp.us-east-1.amazonaws.com`) is deleted, so
+> `/api/inbound` no longer receives mail. `hello@revenuebench.io` is a Workspace group that delivers
+> to carlos@, steve@ and eddie@revenuebench.io and accepts outside senders. **Sending is unchanged:**
+> lead notifications still go out through Resend on the `send` subdomain and now land in the hello@
+> group. Root SPF `v=spf1 include:_spf.google.com ~all` and DKIM `google._domainkey` were added the
+> same day; `_dmarc` stays `p=quarantine`. Full record: `../MEMORY.md`, Infrastructure and deploy.
+> The inbound notes below are history.
+
 **STATUS: LIVE and verified end-to-end 2026-06-21.** Lead capture saves to Neon + emails from
 `hello@revenuebench.io`; inbound `hello@` mail forwards to `carlos.garrido@sandler.com`. Resend on
 **Pro** ($20/mo). Neon project **`revenue-bench`** (`rapid-bird-36896553`). Netlify env vars
