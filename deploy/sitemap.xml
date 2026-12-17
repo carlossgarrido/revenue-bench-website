@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -68,15 +68,21 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides/how-to-evaluate-a-sales-recruitment-agency</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://revenuebench.io/guides/placement-guarantees-explained</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://revenuebench.io/guides/sales-recruitment-results</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://revenuebench.io/guides/how-to-hire-a-sales-engineer</loc>
@@ -314,7 +320,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/sources</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -326,7 +332,7 @@
   </url>
   <url>
     <loc>https://revenuebench.io/guides/checking-a-recruiting-firms-client-references</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
