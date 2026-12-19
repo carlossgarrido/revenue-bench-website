@@ -37,15 +37,26 @@
 <link href="../assets/site.css" rel="stylesheet" />
 <link href="../assets/article.css" rel="stylesheet" />
 <style>
-  #options-table th:first-child,#options-table td:first-child{width:18%;}
-  #options-table th:nth-child(2),#options-table td:nth-child(2){width:17%;}
-  #options-table th:nth-child(3),#options-table td:nth-child(3){width:24%;}
-  #options-table th:nth-child(4),#options-table td:nth-child(4){width:21%;}
-  #options-table th:last-child,#options-table td:last-child{width:20%;}
-  #board-table th:first-child,#board-table td:first-child{width:25%;}
-  #board-table th:nth-child(2),#board-table td:nth-child(2){width:28%;}
-  #board-table th:nth-child(3),#board-table td:nth-child(3){width:22%;}
-  #board-table th:last-child,#board-table td:last-child{width:25%;}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:min(1140px,calc(100vw - 40px));margin:10px 0 8px;margin-left:50%;transform:translateX(-50%);padding-bottom:4px;}
+  .decision-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;line-height:1.55;}
+  .decision-table th,.decision-table td{text-align:left;vertical-align:top;padding:16px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);white-space:normal;}
+  .decision-table th:last-child,.decision-table td:last-child{border-right:0;}
+  .decision-table tbody tr:last-child td{border-bottom:0;}
+  .decision-table thead th{background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;line-height:1.4;}
+  .decision-table td{color:var(--ink-mid);}
+  .decision-table td:first-child{font-weight:600;color:var(--navy);}
+  .table-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  #options-table{min-width:1080px;}
+  #options-table td:first-child{width:18%;}
+  #options-table td:nth-child(2){width:17%;}
+  #options-table td:nth-child(3){width:24%;}
+  #options-table td:nth-child(4){width:21%;}
+  #options-table td:last-child{width:20%;}
+  #board-table{min-width:1080px;}
+  #board-table td:first-child{width:25%;}
+  #board-table td:nth-child(2){width:28%;}
+  #board-table td:nth-child(3){width:22%;}
+  #board-table td:last-child{width:25%;}
   .table-caption{margin:12px 0 18px;font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
   .method{background:var(--parchment);border-radius:12px;padding:26px 28px;margin-top:28px;}
   .method h2{font-size:19px;margin-top:0;margin-bottom:10px;}
@@ -56,7 +67,14 @@
   .author-box .an{font-weight:600;color:var(--navy);font-size:15.5px;}
   .author-box .at{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px;}
   @media screen and (max-width:640px){
+    .table-scroll{width:calc(100vw - 24px);}
     .author-box{align-items:flex-start;}
+  }
+  @media screen and (max-width:760px){
+    .decision-table tr:last-child{border-bottom:0;}
+    .decision-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    .decision-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    .decision-table td:last-child{padding-bottom:0;}
   }
 </style>
 
@@ -219,8 +237,8 @@
       <h2 id="options" style="margin-top:10px;">Seven options and what each can show by day 90</h2>
       <p>Each row is one option: when it can start, what it can show at day 90, what it cannot, and who carries it.</p>
 
-      <div class="rb-table-wrap tablewrap" role="region" aria-label="Seven options and what each can show by day 90" tabindex="0">
-        <table class="rb-table datatable" id="options-table">
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="Seven options and what each can show by day 90" tabindex="0">
+        <table class="rb-table decision-table" id="options-table">
           <thead>
             <tr>
               <th scope="col">The option</th>
@@ -305,8 +323,8 @@
       <h2 id="board" style="margin-top:10px;">The day-90 evidence board</h2>
       <p>When the revenue line has not moved by day 90, these are the records that show whether the next quarters will. For each new hire, read early pipeline against <a class="content-link" href="90-day-sales-onboarding-plan.html">the ramp gates</a> in the onboarding plan.</p>
 
-      <div class="rb-table-wrap tablewrap" role="region" aria-label="The day-90 evidence board" tabindex="0">
-        <table class="rb-table datatable" id="board-table">
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="The day-90 evidence board" tabindex="0">
+        <table class="rb-table decision-table" id="board-table">
           <thead>
             <tr>
               <th scope="col">The signal</th>
