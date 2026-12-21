@@ -53,8 +53,8 @@
   .author-box .an{font-weight:600;color:var(--navy);font-size:15.5px;}
   .author-box .at{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px;}
   .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  #checklist-table,#concentration-table,#pipeline-table,#attainment-table,#specialists-table,#channels-table{table-layout:fixed;}
-  #checklist-table th[scope="row"],#concentration-table th[scope="row"],#pipeline-table th[scope="row"],#attainment-table th[scope="row"],#specialists-table th[scope="row"],#channels-table th[scope="row"]{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;color:var(--navy);font-weight:600;}
+  #checklist-table,#concentration-table,#pipeline-table,#pipeline-sample-table,#attainment-table,#specialists-table,#channels-table{table-layout:fixed;}
+  #checklist-table th[scope="row"],#concentration-table th[scope="row"],#pipeline-table th[scope="row"],#pipeline-sample-table th[scope="row"],#attainment-table th[scope="row"],#specialists-table th[scope="row"],#channels-table th[scope="row"]{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;color:var(--navy);font-weight:600;}
   #checklist-table th:first-child,#checklist-table td:first-child{width:16%;}
   #checklist-table th:nth-child(2),#checklist-table td:nth-child(2){width:29%;}
   #checklist-table th:nth-child(3),#checklist-table td:nth-child(3){width:27%;}
@@ -63,7 +63,7 @@
   #concentration-table th:nth-child(2),#concentration-table td:nth-child(2){width:27%;}
   #concentration-table th:nth-child(3),#concentration-table td:nth-child(3){width:30%;}
   #concentration-table th:nth-child(4),#concentration-table td:nth-child(4){width:31%;}
-  #checklist-table td:last-child,#concentration-table td:last-child,#pipeline-table td:last-child,#attainment-table td:last-child,#specialists-table td:last-child,#channels-table td:last-child{color:var(--gold-deep);font-weight:600;}
+  #checklist-table td:last-child,#concentration-table td:last-child,#pipeline-table td:last-child,#pipeline-sample-table td:last-child,#attainment-table td:last-child,#specialists-table td:last-child,#channels-table td:last-child{color:var(--gold-deep);font-weight:600;}
   .formula{margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--parchment);}
   .formula p{margin:0 0 12px;color:var(--navy);}
   .formula p:last-child{margin-bottom:0;}
@@ -76,8 +76,8 @@
   .calculation-row dd{color:var(--ink-mid);}
   .source-note{font-size:14px;line-height:1.7;color:var(--ink-soft);}
   @media(max-width:760px){
-    #checklist-table tr:last-child,#concentration-table tr:last-child,#pipeline-table tr:last-child,#attainment-table tr:last-child,#specialists-table tr:last-child,#channels-table tr:last-child{border-bottom:0;}
-    #checklist-table td:last-child,#concentration-table td:last-child,#pipeline-table td:last-child,#attainment-table td:last-child,#specialists-table td:last-child,#channels-table td:last-child{padding-bottom:0;}
+    #checklist-table tr:last-child,#concentration-table tr:last-child,#pipeline-table tr:last-child,#pipeline-sample-table tr:last-child,#attainment-table tr:last-child,#specialists-table tr:last-child,#channels-table tr:last-child{border-bottom:0;}
+    #checklist-table td:last-child,#concentration-table td:last-child,#pipeline-table td:last-child,#pipeline-sample-table td:last-child,#attainment-table td:last-child,#specialists-table td:last-child,#channels-table td:last-child{padding-bottom:0;}
     .calculation-row{display:block;}
     .calculation-row dt,.calculation-row dd{display:block;padding:12px 14px;}
   }
