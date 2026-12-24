@@ -40,7 +40,7 @@
   .crumb a{color:var(--ink-mid);border-bottom:1px solid var(--line);}
   .guide{border-top:1px solid var(--line);padding:52px 0;}
   .guide .tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);}
-  .guide h2{font-size:clamp(26px,3vw,36px);margin:12px 0 16px;}
+  .guide h3{font-size:clamp(26px,3vw,36px);margin:12px 0 16px;}
   .guide .ans{font-size:18px;line-height:1.65;color:var(--ink-mid);margin-bottom:16px;}
   .guide .ans strong{color:var(--navy);}
   .guide p{font-size:15.5px;line-height:1.7;color:var(--ink-mid);margin-bottom:14px;}
@@ -64,6 +64,18 @@
   .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .router-group{margin-top:48px;}
+  .hub-toc{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;}
+  .hub-toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 32px;}
+  .hub-toc li{counter-increment:t;display:flex;align-items:baseline;gap:12px;}
+  .hub-toc li::before{content:counter(t,decimal-leading-zero);color:var(--ink-soft);font-family:var(--f-mono);font-size:12.5px;font-weight:500;}
+  .hub-toc a{color:var(--navy);font-size:16px;font-weight:600;line-height:1.4;padding:8px 0;}
+  .hub-toc a:hover,.group-more a:hover{text-decoration:underline;}
+  .group-more{margin-top:16px;font-size:14.5px;}
+  .group-more a{color:var(--navy);font-weight:600;border-bottom:1px solid var(--line);}
+  .router-group,.guide-group,.guide{scroll-margin-top:96px;}
+  .guide-group{border-top:2px solid var(--navy);padding:28px 0 36px;margin-top:32px;}
+  .guide-group:first-child{margin-top:0;}
+  .guide-group h2{font-size:clamp(30px,3.6vw,42px);margin-top:12px;}
   .router-group + .router-group{margin-top:56px;}
   .router-group h3{margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--gold-deep);font-family:var(--f-display);font-size:clamp(22px,2vw,24px);font-weight:600;line-height:1.2;color:var(--navy);}
   .router-group .otable{width:100%;min-width:620px;}
@@ -72,6 +84,7 @@
   .router-group .otable td{line-height:1.5;}
   .router-group .otable td:nth-child(3){font-size:14px;color:var(--ink-soft);}
   @media(max-width:760px){
+    .hub-toc ol{grid-template-columns:1fr;}
     .stat-strip{grid-template-columns:1fr;}
     .router-group{margin-top:40px;}
     .router-group + .router-group{margin-top:48px;}
@@ -114,9 +127,19 @@
       <div class="eyebrow">Start here</div>
       <h2 class="h-lg">Find the guide that answers your decision</h2>
       <p>Forty-nine field guides, grouped by the decision in front of you. Each one ends in something you can use: a scorecard, a protocol, a checklist, or a table you can take into your next meeting. For the order to run them in, from defining the role to the 90-day review, see the <a href="#sequence">eight-stage hiring framework</a> below.</p>
+      <nav class="hub-toc" aria-label="Guides by decision">
+        <ol>
+          <li><a href="#decide-search">Choosing how to run the search</a></li>
+          <li><a href="#decide-who">Deciding who to hire</a></li>
+          <li><a href="#decide-leader">Hiring or replacing a sales leader</a></li>
+          <li><a href="#decide-team">Deciding what the team should look like</a></li>
+          <li><a href="#decide-portfolio">Hiring inside a deal or a portfolio company</a></li>
+          <li><a href="#decide-in-place">Assessing a team or fixing a hire that is already in place</a></li>
+        </ol>
+      </nav>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-search">
       <h3>Choosing how to run the search</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -177,9 +200,10 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-search">Read the guide summaries</a></p>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-who">
       <h3>Deciding who to hire</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -260,9 +284,10 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-who">Read the guide summaries</a></p>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-leader">
       <h3>Hiring or replacing a sales leader</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -278,12 +303,12 @@
             <tr>
               <td>We inherited a sales leader with the company. Keep, coach, or replace?</td>
               <td data-label="The guide"><a href="guides/inherited-sales-leader-keep-coach-replace.html">The sales leader you inherited: keep, coach, or replace</a></td>
-              <td data-label="What&rsquo;s included"><span class="inc">The six-gate decision tree, and the support test in writing</span><span class="inc-meta"><span>17 min read</span><span>1 table</span><span>6 FAQs</span></span></td>
+              <td data-label="What&rsquo;s included"><span class="inc">The six-gate decision tree, and the support test in writing</span><span class="inc-meta"><span>18 min read</span><span>1 table</span><span>6 FAQs</span></span></td>
             </tr>
             <tr>
               <td>Our VP of Sales just resigned. Do we counteroffer?</td>
               <td data-label="The guide"><a href="guides/vp-of-sales-resigned-counteroffer.html">Your VP of Sales resigned: should you counteroffer?</a></td>
-              <td data-label="What&rsquo;s included"><span class="inc">The seven-question decision table, and the three instruments</span><span class="inc-meta"><span>17 min read</span><span>2 tables</span><span>6 FAQs</span></span></td>
+              <td data-label="What&rsquo;s included"><span class="inc">The seven-question decision table, and the three instruments</span><span class="inc-meta"><span>18 min read</span><span>2 tables</span><span>6 FAQs</span></span></td>
             </tr>
             <tr>
               <td>CRO, VP of Sales, or fractional: which one fits our stage?</td>
@@ -318,9 +343,10 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-leader">Read the guide summaries</a></p>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-team">
       <h3>Deciding what the team should look like</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -336,7 +362,7 @@
             <tr>
               <td>Which sellers does a founder hire first?</td>
               <td data-label="The guide"><a href="guides/founders-first-sales-hires.html">The founder's first sales hires: #1 through #3</a></td>
-              <td data-label="What&rsquo;s included"><span class="inc">The hiring-sequence map</span><span class="inc-meta"><span>7 min read</span><span>1 table</span><span>5 FAQs</span></span></td>
+              <td data-label="What&rsquo;s included"><span class="inc">The hiring-sequence map</span><span class="inc-meta"><span>8 min read</span><span>1 table</span><span>5 FAQs</span></span></td>
             </tr>
             <tr>
               <td>When do we add revenue operations or enablement?</td>
@@ -366,9 +392,10 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-team">Read the guide summaries</a></p>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-portfolio">
       <h3>Hiring inside a deal or a portfolio company</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -384,12 +411,12 @@
             <tr>
               <td>How should a portfolio govern sales hiring?</td>
               <td data-label="The guide"><a href="guides/private-equity-sales-hiring-playbook.html">The private equity operating partner's sales-hiring playbook</a></td>
-              <td data-label="What&rsquo;s included"><span class="inc">The portfolio hiring-governance model and the quarterly sales-hiring audit</span><span class="inc-meta"><span>10 min read</span><span>2 tables</span><span>6 FAQs</span></span></td>
+              <td data-label="What&rsquo;s included"><span class="inc">The portfolio hiring-governance model, the eight decisions after close, and the quarterly sales-hiring audit</span><span class="inc-meta"><span>12 min read</span><span>3 tables</span><span>7 FAQs</span></span></td>
             </tr>
             <tr>
               <td>What do we check on the sales team before we sign?</td>
               <td data-label="The guide"><a href="guides/sales-team-due-diligence.html">Sales team due diligence for private equity buyers</a></td>
-              <td data-label="What&rsquo;s included"><span class="inc">The pre-LOI checklist, six quota-attainment reads, the pipeline deal sample, the specialist and channel tables, the five-gate seller-concentration test, and the exposure arithmetic</span><span class="inc-meta"><span>32 min read</span><span>Interactive tool</span><span>7 tables</span><span>16 FAQs</span></span></td>
+              <td data-label="What&rsquo;s included"><span class="inc">The pre-LOI checklist, six quota-attainment reads, the pipeline deal sample, the specialist and channel tables, the five-gate seller-concentration test, and the exposure arithmetic</span><span class="inc-meta"><span>33 min read</span><span>Interactive tool</span><span>7 tables</span><span>16 FAQs</span></span></td>
             </tr>
             <tr>
               <td>What happens to the sales team in the first 100 days after close?</td>
@@ -439,9 +466,10 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-portfolio">Read the guide summaries</a></p>
     </div>
 
-    <div class="router-group reveal">
+    <div class="router-group reveal" id="decide-in-place">
       <h3>Assessing a team or fixing a hire that is already in place</h3>
       <div class="rb-table-wrap table-scroll">
         <table class="rb-table otable">
@@ -472,6 +500,7 @@
           </tbody>
         </table>
       </div>
+      <p class="group-more"><a href="#guides-in-place">Read the guide summaries</a></p>
     </div>
   </div>
 </section>
@@ -494,19 +523,19 @@
               <td>1. Define the role</td>
               <td data-label="The decision it settles">Which role the company needs at this stage, leader or seller, and what it owns.</td>
               <td data-label="Have this in writing before the next stage">A written role definition stating what the role owns, who it reports to, and which revenue target it carries.</td>
-              <td data-label="The guides"><a href="guides/choosing-a-sales-leadership-model.html">The stage-to-model matrix</a><br><a href="guides/founders-first-sales-hires.html">The hiring-sequence map</a><br><a href="guides/hiring-revenue-operations-and-enablement.html">Ownership by type of work</a></td>
+              <td data-label="The guides"><a href="guides/choosing-a-sales-leadership-model.html">The stage-to-model matrix</a><br><a href="guides/founders-first-sales-hires.html">The hiring-sequence map</a><br><a href="guides/hiring-revenue-operations-and-enablement.html">Ownership by type of work</a><br><a href="guides/how-to-hire-an-account-executive.html">The account executive role brief</a><br><a href="guides/how-to-hire-a-sales-engineer.html">The sales engineer need test</a></td>
             </tr>
             <tr>
               <td>2. Price the role and the vacancy</td>
               <td data-label="The decision it settles">What the role pays and what each month of vacancy costs.</td>
               <td data-label="Have this in writing before the next stage">A working pay range traced to its evidence, confirmed against live candidates during the search, and the vacancy ledger filled in with the company's own figures.</td>
-              <td data-label="The guides"><a href="guides/sales-compensation-benchmarks-2026.html">The benchmarking sequence</a><br><a href="guides/cost-of-a-bad-sales-hire.html">The vacancy ledger</a></td>
+              <td data-label="The guides"><a href="guides/sales-compensation-benchmarks-2026.html">The benchmarking sequence</a><br><a href="guides/saas-sales-compensation-benchmarks.html">The SaaS pay source map</a><br><a href="guides/sales-compensation-surveys-compared.html">The eight-question survey test</a><br><a href="guides/cost-of-a-bad-sales-hire.html">The vacancy ledger</a></td>
             </tr>
             <tr>
               <td>3. Choose how to run the search</td>
               <td data-label="The decision it settles">Whether to run the search in-house or use a firm, and on which terms.</td>
               <td data-label="Have this in writing before the next stage">The route chosen against the break-even worksheet and, where a firm is used, the fee structure and guarantee terms agreed in writing before the search begins.</td>
-              <td data-label="The guides"><a href="guides/sales-recruiter-vs-in-house.html">Sales recruiter vs hiring in-house</a><br><a href="guides/how-to-evaluate-a-sales-recruitment-agency.html">How to evaluate a sales recruitment agency</a><br><a href="guides/placement-guarantees-explained.html">Placement guarantee terms, compared</a></td>
+              <td data-label="The guides"><a href="guides/sales-recruiter-vs-in-house.html">Sales recruiter vs hiring in-house</a><br><a href="guides/how-to-evaluate-a-sales-recruitment-agency.html">How to evaluate a sales recruitment agency</a><br><a href="guides/checking-a-recruiting-firms-client-references.html">The client reference call</a><br><a href="guides/sales-recruitment-results.html">The six-field search record</a><br><a href="guides/placement-guarantees-explained.html">Placement guarantee terms, compared</a></td>
             </tr>
             <tr>
               <td>4. Assess the candidates</td>
@@ -552,227 +581,30 @@
 <section class="section bg-cream" style="padding-top:0;">
   <div class="container maxw-680 mx-auto">
 
-    <article class="guide reveal" id="why-fail">
-      <div class="tag">Original analysis &middot; OMG dataset</div>
-      <h2>Why sales hires fail: what 2.4 million assessments show</h2>
-      <p class="ans"><strong>New sales hires rarely fail for lack of effort. They fail in patterns that were visible before the offer.</strong> Our co-founder Steve Swanston, whose firm Swanston Growth Advisors is a Certified Partner of Objective Management Group, analyzed what OMG's dataset, which OMG describes as the largest sales-specific dataset in existence, says about failed hires: five patterns, each measurable, each with a countermeasure.</p>
-      <p>The pool is bottom-heavy, the failing traits are invisible in interviews, capable people land in the wrong roles, objective warnings get overridden, and the first 90 days go unmanaged. In OMG's 2024 validation survey, 100% of candidates flagged "not recommended" who were hired anyway landed in the bottom half of their team.</p>
-      <ul class="keypoints">
-        <li>Effort is not the cause: 86% of salespeople have desire, 88% handle rejection well.</li>
-        <li>The warning exists before the offer. In OMG's 2024 validation survey, 72% of recommended hires reached the top half of their sales force, and first-year turnover ran 9% for recommended hires against 33% for candidates the assessment advised against.</li>
-        <li>The fifth pattern is an unmanaged first 90 days. In OMG's coaching study of 11,078 salespeople, 1 in 10 was coached several times a week.</li>
-        <li>A ten-question audit shows which of the five patterns your own hiring process lets through.</li>
-      </ul>
-      <a class="readlink" href="guides/why-sales-hires-fail.html">Read the full analysis &rarr;</a>
-    </article>
+    <div class="guide-group" id="guides-search">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Choosing how to run the search</h2>
+    </div>
 
-    <article class="guide reveal" id="promote-rep">
-      <div class="tag">Original analysis &middot; OMG dataset</div>
-      <h2>Should you promote your best rep into sales management?</h2>
-      <p class="ans"><strong>The default move is to promote the top seller, and the data argues for measuring first.</strong> Our co-founder Steve Swanston, whose firm Swanston Growth Advisors is a Certified Partner of Objective Management Group, analyzes the promotion decision against OMG's evaluation of 44,493 sales managers: only 9% were strong in all three coaching qualities, and that strength can be assessed before a promotion.</p>
+    <article class="guide reveal" id="partner">
+      <div class="tag">Recruiting strategy</div>
+      <h3>Sales recruiter vs hiring in-house: how to choose</h3>
+      <p class="ans"><strong>Use a specialist when the role is revenue-critical and a mis-hire is expensive.</strong> Volume roles can stay in-house where repetition supports a current scorecard, productive sourcing channels, and a trained selection team.</p>
+      <p>The guide publishes four instruments, all Revenue Bench's own. The break-even worksheet counts the hires a year at which an in-house recruiting function costs less than paying a specialist for the same hires, from the company's own records. The five conditions test asks whether an in-house search has the capability: the signal you have each condition, what its absence costs, and the check before you decide. The capacity check asks whether the recruiting function can absorb this one search now, read from six inputs the company already holds. The side-by-side comparison sets the two routes against each other on six questions.</p>
       <ul class="keypoints">
-        <li>In OMG's evaluation of 44,493 sales managers, those strong in all three coaching qualities have 80% more elite salespeople on their teams, a comparison of manager groups that does not show the qualities as the cause.</li>
-        <li>Reps coached several times a week scored 17 percentile points higher than reps never coached, a comparison of groups coached at different cadences that does not show coaching as the cause, and only about 10% get that cadence.</li>
-        <li>The four-move decision: assess for the management job, look for developing behavior, keep a dual track, coach the transition.</li>
+        <li>A company can pass all five conditions and still lack the capacity to absorb this search this quarter. A company that has filled this exact profile three or more times in the last 12 months is usually looking at an in-house search.</li>
+        <li>The side-by-side comparison sets an in-house search against a specialist on six questions, including who carries the cost when no hire is made and when a hire fails early. A company can run both routes at once, decided per profile.</li>
+        <li>The break-even worksheet uses your company's own records to find the annual hiring count above which in-house costs less per hire, with adjustments for the open seat and an early failure.</li>
+        <li>The selling-environment match tests transfer across buyer level, deal size, cycle length, competition, and price position.</li>
+        <li>The 2025 SHRM Benchmarking Survey reports that only 20% of organizations track quality of hire, so most companies cannot grade either route after the fact and the comparison gets settled on cost.</li>
+        <li>Revenue Bench uses $200,000 to $250,000 as its working figure for a revenue-role mis-hire; DePaul's third-party research puts sales turnover near $49,508, roughly $115,000 fully loaded.</li>
       </ul>
-      <a class="readlink" href="guides/should-you-promote-your-best-rep.html">Read the full analysis &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="pe-playbook">
-      <div class="tag">For operating partners &middot; PE series</div>
-      <h2>The private equity operating partner's sales-hiring playbook</h2>
-      <p class="ans"><strong>The four-phase governance model sets ownership for sales hiring across the hold, and the quarterly sales-hiring audit defines the evidence an operating partner checks in each portfolio company.</strong> The playbook runs from diligence through exit preparation, with the assessment evidence, guarantee terms, and ownership lines an operating partner can apply portfolio-wide.</p>
-      <ul class="keypoints">
-        <li>The governance table: what to assess, what runs, and who owns it at each phase of the hold.</li>
-        <li>The quarterly sales-hiring audit: six items, the evidence to request for each, and who closes each gap.</li>
-        <li>The turnover arithmetic across a portfolio: 9% vs 33% first-year turnover in OMG's 2024 validation survey, read as selection evidence.</li>
-        <li>What to demand from any search partner, including Revenue Bench's published guarantee terms.</li>
-      </ul>
-      <a class="readlink" href="guides/private-equity-sales-hiring-playbook.html">Read the playbook &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="counteroffer-decision">
-      <div class="tag">Sales leadership &middot; Retention decision</div>
-      <h2>Your VP of Sales resigned: should you counteroffer?</h2>
-      <p class="ans"><strong>A counteroffer is a hiring decision priced at a premium.</strong> This guide applies the standard you would use for the replacement search to the leader already in the role, separates a pull the company can answer from a push it cannot, and prices what each available instrument buys.</p>
-      <ul class="keypoints">
-        <li>The seven-question decision table, with the evidence that settles each one.</li>
-        <li>The three instruments compared: the counteroffer, the retention agreement, and the accepted resignation.</li>
-        <li>What the one published survey of employer counteroffer practice found, and what the widely repeated retention figure does not rest on.</li>
-        <li>The window a counteroffer spends, and why the search preparation starts either way.</li>
-      </ul>
-      <a class="readlink" href="guides/vp-of-sales-resigned-counteroffer.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="inherited-leader">
-      <div class="tag">Sales leadership &middot; Post-close decision</div>
-      <h2>The sales leader you inherited: keep, coach, or replace</h2>
-      <p class="ans"><strong>An inherited revenue result is evidence about the company and only partly evidence about the leader.</strong> This guide separates the person from the system they inherited, names what an evaluation reads that a performance history cannot, and routes the evidence to keep, keep with defined support, or replace.</p>
-      <ul class="keypoints">
-        <li>The six-gate decision tree, with an explicit route out of every gate.</li>
-        <li>The four questions that separate the leader's contribution from numbers produced under a previous owner.</li>
-        <li>The two doors: a leader who was never taught the method, against a leader who knows it and does not run it.</li>
-        <li>The written support test, and the transition cost of replacing on a hunch.</li>
-      </ul>
-      <a class="readlink" href="guides/inherited-sales-leader-keep-coach-replace.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="confidential-vp">
-      <div class="tag">Sales leadership &middot; Confidential search</div>
-      <h2>How to replace a VP of Sales confidentially</h2>
-      <p class="ans"><strong>When a VP of Sales is failing but still in the role, a public search can cost more than it fixes.</strong> This guide covers confirming the replacement decision on assessment evidence, a stage-by-stage confidentiality protocol that keeps the search contained until the change is a completed decision, and the eight routes that expose a contained search in practice.</p>
-      <ul class="keypoints">
-        <li>The confidential replacement protocol: the risk, who is read in, and the control at every stage.</li>
-        <li>Why the search stays confidential: team stability, market signal, investor confidence, and fairness to the incumbent.</li>
-        <li>How assessment before interviews keeps the panel small and the shortlist short.</li>
-        <li>The eight exposure routes, each with its early signal and containment move, the circle record of who knows, and what to do once a search is exposed.</li>
-        <li>The seven incumbent employment terms to read with counsel before the search opens, and when to settle each.</li>
-      </ul>
-      <a class="readlink" href="guides/confidential-vp-of-sales-replacement.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="recruiter-fees">
-      <div class="tag">Buyer guide &middot; Search economics</div>
-      <h2>Sales recruiter fees: contingency, retained, and what you pay for</h2>
-      <p class="ans"><strong>A recruiter's fee structure states who carries the risk if the search goes wrong.</strong> This guide compares contingency, retained, and container search by the risk each one shifts, then shows the total-cost math that decides the real price of a search.</p>
-      <ul class="keypoints">
-        <li>The fee-structure risk comparison: how you pay, who carries the risk, and the incentive each model creates.</li>
-        <li>Why the headline percentage is a small fraction of what a wrong hire costs ($115,000 fully loaded, DePaul's 2011-2012 Sales Effectiveness Survey).</li>
-        <li>How a replacement guarantee and an assessment change the economics before the fee is ever paid.</li>
-        <li>The fee-basis table: what the percentage is computed on (base salary, on-target earnings, estimated first-year cash, or a flat fee), with a worked seller example, and what a flat fee settles for a sales team.</li>
-        <li>What a sales recruiter costs a small business: the small-company fee map sets five hiring situations against the fee structure that tends to fit and the clause that decides the cost.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-recruiter-fees.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="due-diligence">
-      <div class="tag">Private equity</div>
-      <h2>Sales team due diligence for private equity buyers</h2>
-      <p class="ans"><strong>Diligence tests the market and the pipeline math, while the team the plan depends on often rests on management's word.</strong> This guide answers how much enterprise value sits with one or two salespeople, and shows the buyer how to compute that figure from the target's own records.</p>
-      <ul class="keypoints">
-        <li>The pre-LOI checklist: what the data room, public sources, and management meetings answer before exclusivity.</li>
-        <li>Six data-room tests for pipeline quality and the sales process at an acquisition target, and the deal sample that confirms the pipeline against records kept outside the CRM.</li>
-        <li>The five-gate seller-concentration test: share, contract term, account origination, succession, and written restraint, because concentration is the revenue that does not survive a departure.</li>
-        <li>The exposure arithmetic, worked through: at-risk revenue, then at-risk contribution, then exposure to enterprise value at the buyer's own entry multiple.</li>
-        <li>Why no discount range is published here, and what a sales-specific assessment adds between the LOI and close.</li>
-        <li>Who provides sales team and quota attainment assessment during due diligence: Revenue Bench's assessment of the leader and team between the LOI and close, and six reads of the attainment record the deal team runs from the data room.</li>
-        <li>Where a PE team can hire sales due diligence specialists, with six diligence questions, who can answer each, what to settle before the work starts, and the four channels a deal team finds them through.</li>
-        <li>An interactive calculator that runs the exposure arithmetic on your own target's figures and copies the result for the IC memo.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-team-due-diligence.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="first-100-days">
-      <div class="tag">Private equity</div>
-      <h2>The first 100 days: rebuilding a portfolio company's sales team</h2>
-      <p class="ans"><strong>The value-creation plan has dates before the new owner has tested the sales organization expected to deliver it.</strong> This guide sequences the post-close sales decisions: which one closes in which window, the evidence each rests on, who owns it, and what running them out of order costs.</p>
-      <ul class="keypoints">
-        <li>The 100-day sequence: six overlapping windows from the revenue-math reconciliation to a written operating standard.</li>
-        <li>Why the sales leader decision closes inside 30 days, before any seat change below it.</li>
-        <li>What a team baseline answers that a performance history cannot, and the distribution to expect (OMG: 6% elite, 11% strong, 33% serviceable, 50% weak).</li>
-      </ul>
-      <a class="readlink" href="guides/first-100-days-portfolio-sales-team.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="add-on-integration">
-      <div class="tag">Private equity</div>
-      <h2>Integrating two sales teams after an add-on acquisition</h2>
-      <p class="ans"><strong>After an add-on closes, the platform owns two sales teams and usually two sales leaders.</strong> This guide puts the leadership and hiring decisions in order, from who leads the combined team to when a search opens.</p>
-      <ul class="keypoints">
-        <li>The add-on integration sequence: seven decisions, who decides each, what to read first, and what goes wrong if it slips.</li>
-        <li>The four options for leading the combined team, each with when it fits, what it puts at risk, and the evidence that settles it.</li>
-        <li>Why the company assesses the platform's own team on the same instrument as the add-on's.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-team-integration-after-add-on-acquisition.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="revops-or-leader">
-      <div class="tag">Private equity</div>
-      <h2>RevOps hire or sales leader: which a portfolio company should hire first</h2>
-      <p class="ans"><strong>When a PE-backed company can fund one revenue hire, who owns the revenue target today decides it.</strong> This guide reads what the board sees, points each symptom to the hire that owns the fix, and sets the order of the two hires by situation.</p>
-      <ul class="keypoints">
-        <li>Six board symptoms, the hire that owns each fix, what to read before deciding, and what the other hire would do with the same problem.</li>
-        <li>The order of the two hires in six situations, including the two where the answer is to hire nobody yet.</li>
-        <li>Three checks that show when a RevOps title is covering a sales leadership gap.</li>
-      </ul>
-      <a class="readlink" href="guides/revops-hire-or-sales-leader-portfolio-company.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="improving-forecasting">
-      <div class="tag">Private equity</div>
-      <h2>Improving sales forecasting at a PE-backed company: who fixes which part</h2>
-      <p class="ans"><strong>The people who improve a portfolio company's sales forecast are mostly already on the payroll.</strong> This guide follows the forecast from a seller's deal record to the board pack, names who owns the repair at each link, and sets out what each kind of outside help can and cannot fix.</p>
-      <ul class="keypoints">
-        <li>Six links in the forecast, how a break shows up, the evidence to pull, who owns the repair, and whether a hire is the repair.</li>
-        <li>Seven kinds of help compared, unranked, with what each cannot repair and what to settle before engaging it.</li>
-        <li>Four records that show whether the forecast is improving, with no published accuracy target.</li>
-      </ul>
-      <a class="readlink" href="guides/improving-sales-forecasting-pe-backed-company.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="revenue-operating-partner">
-      <div class="tag">Private equity</div>
-      <h2>What a revenue operating partner does when a company has no senior revenue leader</h2>
-      <p class="ans"><strong>A revenue operating partner can support a company with no CRO or VP of Sales, and someone inside the company still owns the revenue target.</strong> This guide splits the work area by area, sets out the terms to write before the partner starts, and lists the questions that show whether an engagement bridges to a permanent leader hire.</p>
-      <ul class="keypoints">
-        <li>Ten areas of work, what the partner can hold, who holds each one until the permanent leader starts, and what passes to that leader.</li>
-        <li>Nine engagement terms and what happens when each is left out, including the partner's role in the leader search.</li>
-        <li>Six questions to put to a partner, with the answers that fit a bridge and the answers that point to a standing replacement.</li>
-      </ul>
-      <a class="readlink" href="guides/revenue-operating-partner-without-sales-leader.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="accelerating-revenue">
-      <div class="tag">Private equity</div>
-      <h2>Accelerating revenue at a PE-backed company in the first 90 days</h2>
-      <p class="ans"><strong>Inside 90 days, most of a portfolio company's revenue comes from the sellers and the deals it already has.</strong> This guide sets seven options side by side by what each can and cannot show by day 90, and lists the evidence an operating partner can put in front of the board.</p>
-      <ul class="keypoints">
-        <li>Seven options, from the sales leader decision to a revenue operating partner, with when each can start and who you bring in.</li>
-        <li>The timing arithmetic for a seller search and a sales leader search inside one quarter.</li>
-        <li>Seven signals for the day-90 board, what each can show, and what it does not prove.</li>
-      </ul>
-      <a class="readlink" href="guides/accelerating-revenue-pe-backed-company.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="interim-sales-leadership">
-      <div class="tag">Private equity</div>
-      <h2>Interim sales leadership at a PE-backed company: when to bring one in and what to write down</h2>
-      <p class="ans"><strong>An interim sales leader holds the authority of the role until the permanent leader starts.</strong> This guide sets five ways to cover the role side by side, tests whether an outside interim leader is the right call, and lists the decisions an interim leader leaves to the permanent leader.</p>
-      <ul class="keypoints">
-        <li>Five ways to cover the role, from an internal acting leader to an outside interim leader, with when each fits and where it breaks.</li>
-        <li>Six questions that point toward an outside interim leader or toward internal cover while the permanent search runs.</li>
-        <li>Nine decisions, what the interim leader can decide on each, and what waits for the permanent leader or needs sign-off.</li>
-      </ul>
-      <a class="readlink" href="guides/interim-sales-leader-pe-backed-company.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="pe-comp">
-      <div class="tag">Private equity &middot; Offer structure</div>
-      <h2>Sales-leader compensation in a PE-backed company</h2>
-      <p class="ans"><strong>A sponsor-backed package is written against the hold period from investment to liquidity.</strong> The package-structure table sets out six components by what each is for, how sponsor ownership changes its behavior, the question a candidate will bring to it, and the failure pattern when the terms are weak.</p>
-      <ul class="keypoints">
-        <li>Equity participation is tied to a liquidity event and to where the sponsor's return lands, so tenure alone does not establish its value.</li>
-        <li>Ramp protection is priced against how long the company expects the leader to take before the role pays for itself.</li>
-        <li>Carries the Cost, Fear, and Hero Complex under-leveling pattern from Carlos Garrido's Building a Scalable Sales Team masterclass.</li>
-      </ul>
-      <a class="readlink" href="guides/pe-sales-leader-compensation.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="pe-mistakes">
-      <div class="tag">Private equity &middot; Deal-team diligence</div>
-      <h2>The sales-hiring mistakes PE deal teams repeat</h2>
-      <p class="ans"><strong>Eight repeated errors, each with the event where its cost surfaces and the evidence check that closes it.</strong> The repeated-mistake ledger connects a belief formed during diligence or hiring with the moment it reaches the numbers, and the sales-risk block turns the eight into assertion lines for the investment committee memo.</p>
-      <ul class="keypoints">
-        <li>The timing model: when a mistake made at diligence shows up, from the first full quarter to the first replacement.</li>
-        <li>A printable sales-risk block for the IC memo, eight assertions with the evidence each one requires.</li>
-        <li>Carries the operating thesis from Carlos Garrido's Building a Scalable Sales Team masterclass, credited.</li>
-      </ul>
-      <a class="readlink" href="guides/pe-sales-hiring-mistakes.html">Read the guide &rarr;</a>
+      <a class="readlink" href="guides/sales-recruiter-vs-in-house.html">Read the full guide &rarr;</a>
     </article>
 
     <article class="guide reveal" id="evaluate">
       <div class="tag">Choosing a partner</div>
-      <h2>How to evaluate a sales recruitment agency for the role you are filling</h2>
+      <h3>How to evaluate a sales recruitment agency for the role you are filling</h3>
       <p class="ans"><strong>Two scored instruments test whether a firm can evidence its process and whether that process fits the role you are filling.</strong> The eight-criterion scorecard requires a document on every row and totals 16. The separate four-question fit test scores the firm's record at the role band, with your buyer, in the market where the candidate pool sits, and under the proposed search mechanism. A five-band table covers SDR and BDR through VP of Sales and CRO, and Revenue Bench answers both instruments itself.</p>
       <ul class="keypoints">
         <li>Two answers that disqualify a firm whatever it totals, and one that disqualifies it on fit.</li>
@@ -785,7 +617,7 @@
 
     <article class="guide reveal" id="client-references">
       <div class="tag">Choosing a partner</div>
-      <h2>How to check a sales recruiting firm&rsquo;s client references and track record</h2>
+      <h3>How to check a sales recruiting firm&rsquo;s client references and track record</h3>
       <p class="ans"><strong>A recruiting firm&rsquo;s client references are worth the call when you choose the type of client, get the placement&rsquo;s start date beforehand, and ask about the firm&rsquo;s process.</strong> This guide sets out the counts to ask for behind a track record claim, the six kinds of client reference to request, and ten questions for the reference call, each with the answer that supports the firm and the answer to follow up.</p>
       <ul class="keypoints">
         <li>The reference request: a placement still in the role, one that left inside the guarantee window, one at your role band, a repeat client, one you pick from the firm&rsquo;s closed searches, and a past client of the recruiter who will run your search.</li>
@@ -797,7 +629,7 @@
 
     <article class="guide reveal" id="recruitment-results">
       <div class="tag">Choosing a partner</div>
-      <h2>Sales recruitment results: what to ask a firm for and how to read them</h2>
+      <h3>Sales recruitment results: what to ask a firm for and how to read them</h3>
       <p class="ans"><strong>Ask a sales recruiting firm for one record of every search it opened in a stated period, with how each one ended.</strong> This guide lists the fields to request and shows how to read four results from them: searches that ended in a hire, time to shortlist and hire, hires still in the role, and what happened when one left inside the guarantee window.</p>
       <ul class="keypoints">
         <li>One invented record of 30 searches read four ways, with fill rates from 50% to 88%.</li>
@@ -807,9 +639,23 @@
       <a class="readlink" href="guides/sales-recruitment-results.html">Read the full guide &rarr;</a>
     </article>
 
+    <article class="guide reveal" id="recruiter-fees">
+      <div class="tag">Buyer guide &middot; Search economics</div>
+      <h3>Sales recruiter fees: contingency, retained, and what you pay for</h3>
+      <p class="ans"><strong>A recruiter's fee structure states who carries the risk if the search goes wrong.</strong> This guide compares contingency, retained, and container search by the risk each one shifts, then shows the total-cost math that decides the real price of a search.</p>
+      <ul class="keypoints">
+        <li>The fee-structure risk comparison: how you pay, who carries the risk, and the incentive each model creates.</li>
+        <li>Why the headline percentage is a small fraction of what a wrong hire costs ($115,000 fully loaded, DePaul's 2011-2012 Sales Effectiveness Survey).</li>
+        <li>How a replacement guarantee and an assessment change the economics before the fee is ever paid.</li>
+        <li>The fee-basis table: what the percentage is computed on (base salary, on-target earnings, estimated first-year cash, or a flat fee), with a worked seller example, and what a flat fee settles for a sales team.</li>
+        <li>What a sales recruiter costs a small business: the small-company fee map sets five hiring situations against the fee structure that tends to fit and the clause that decides the cost.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-recruiter-fees.html">Read the guide &rarr;</a>
+    </article>
+
     <article class="guide reveal" id="guarantees">
       <div class="tag">Guarantee terms</div>
-      <h2>Sales recruiting placement guarantee terms, compared</h2>
+      <h3>Sales recruiting placement guarantee terms, compared</h3>
       <p class="ans"><strong>Seven terms decide whether a placement guarantee covers anything, and the number of days is one of them.</strong> This guide compares all seven side by side: the window and its start date, the remedy, the re-run count, the void conditions, who decides, and what support runs inside the window. Market figures come from Top Echelon's March 2019 survey of its recruiting-network members, which publishes no respondent count and does not separate retained search from contingency search, set beside Revenue Bench's own published terms: a replacement guarantee from the hire's start date, 90 days for sellers and GTM roles and 6 to 12 months for sales leaders, with replacement searches until a hire works out and a weekly onboarding coach behind it.</p>
       <ul class="keypoints">
         <li>The seven terms compared, with the check to run against any agreement.</li>
@@ -828,34 +674,9 @@
       <a class="readlink" href="guides/placement-guarantees-explained.html">Read the full guide &rarr;</a>
     </article>
 
-    <article class="guide reveal" id="existing-team">
-      <div class="tag">Sales team assessment</div>
-      <h2>How to assess the sales team you already have</h2>
-      <p class="ans"><strong>A sales team assessment checks the plan, the company's conditions and the manager before it judges any seller.</strong> This guide sets the order, shows what the team's results point to, and ends in a written decision on each seller.</p>
-      <ul class="keypoints">
-        <li>Five things to read in order, with what to gather, the question each one answers, and what it cannot tell you.</li>
-        <li>Seven patterns in a team's results, what each points to, and the record that could prove the reading wrong.</li>
-        <li>Seven findings on a seller, the decision each supports, and what the evidence does not support.</li>
-      </ul>
-      <a class="readlink" href="guides/how-to-assess-an-existing-sales-team.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="not-working-out">
-      <div class="tag">The recovery path</div>
-      <h2>What to do when a new sales hire is not working out</h2>
-      <p class="ans"><strong>Check the company's side first, put the gap in writing, and read the evidence at day 90. If it stays flat, assess the seller, then coach or decide.</strong> The guide covers the company audit, five causes of weak output, the decision sequence, and what each branch costs.</p>
-      <ul class="keypoints">
-        <li>What to do when a new sales hire is not working out, in six steps, and what the company checks first when the hire misses an onboarding gate before day 90.</li>
-        <li>The fair-test audit: the seven things the company owed the hire, and what it means when three are missing.</li>
-        <li>In OMG's data, Will to Sell moves 0% to 6% after training, so drive is a hiring decision.</li>
-        <li>What coaching, replacing, and waiting each cost, and what changes in the search if the answer is replace.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-hire-not-working-out.html">Read the full guide &rarr;</a>
-    </article>
-
     <article class="guide reveal" id="cost">
       <div class="tag">Hiring risk</div>
-      <h2>The true cost of a bad sales hire</h2>
+      <h3>The true cost of a bad sales hire</h3>
       <p class="ans"><strong>A revenue-role mis-hire costs $200,000 to $250,000 by Revenue Bench's own working figure.</strong> That number counts base compensation, draw, the pipeline that stalled while the role underperformed, the replacement search, and the management time spent coaching someone out. Revenue Bench's view is that a leadership mis-hire costs more, because a weak manager affects every seller who reports to them.</p>
       <p>The guide carries the vacancy ledger: five lines of arithmetic that price an open revenue role from the company's own quota, pipeline coverage, ramp assumptions, and team hours, next to the labeled third-party cost research.</p>
       <ul class="keypoints">
@@ -868,7 +689,7 @@
 
     <article class="guide reveal" id="manager-cost">
       <div class="tag">Hiring risk</div>
-      <h2>What a bad sales manager hire costs</h2>
+      <h3>What a bad sales manager hire costs</h3>
       <p class="ans"><strong>A bad sales manager hire costs you the manager's pay and the margin lost in the territories the manager runs.</strong> The guide gives you a worksheet for your own records and works it through for a manufacturer with eight sellers, where the illustration comes to about $415,000 over twelve months, before the replacement search.</p>
       <ul class="keypoints">
         <li>Eight cost lines, each with the calculation, the record it comes from and what to leave out.</li>
@@ -878,22 +699,30 @@
       <a class="readlink" href="guides/cost-of-a-bad-sales-manager-hire.html">Read the guide &rarr;</a>
     </article>
 
-    <article class="guide reveal" id="six-percent">
-      <div class="tag">Sales talent data</div>
-      <h2>The 6% problem: what the data says about sales talent</h2>
-      <p class="ans"><strong>Across what OMG describes as the largest sales-specific dataset in existence, only 6% are elite and half are weak.</strong> In Revenue Bench's view, that distribution, 6% elite, 11% strong, 33% serviceable, 50% weak, is a reason to test candidates before trusting an instinct read. In OMG's data, the tiers a hiring manager wants are the smallest, and the traits that separate them from the weakest tier are hard to see in an interview.</p>
-      <p>The problem is rarely effort. About 86% of salespeople have desire and 88% handle rejection well. The gap is in sales DNA, where 88% are weak on supportive beliefs, and an interview cannot see it. <a href="guides/the-6-percent-problem.html#gap">The sales talent gap table</a> sets each competency's prevalence beside its change after training. A hiring manager's read alone picks a top performer about 20% of the time, in research circulated through OMG's partner network by the firm Big Swift Kick.</p>
+    <div class="guide-group" id="guides-who">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Deciding who to hire</h2>
+    </div>
+
+    <article class="guide reveal" id="assess">
+      <div class="tag">Selection</div>
+      <h3>How to assess sales candidates before hiring</h3>
+      <p class="ans"><strong>Assess a sales candidate on evidence the resume cannot supply.</strong> A resume records results, and each result depends on the territory, the product, the accounts inherited, and the comp plan as much as on the person. Run five steps in order: a written role profile, a sales-specific assessment, a structured interview that tests every resume claim, a work sample with live coaching, and scored references.</p>
+      <p>A defensible assessment combines an objective, sales-specific instrument with a real work sample. At Revenue Bench, candidates for selling and sales-leadership roles are assessed with Objective Management Group, and every candidate is screened by a sales operator against the written success profile. The full guide carries the five-step sequence for one candidate, the resume-claim check, the past-employer source table, the trait-evidence matrix, the deal-size filter, the unproven-market evidence table, the assessment-based hiring process, and the sales assessment vetting table.</p>
       <ul class="keypoints">
-        <li>In OMG's data, effort is rarely the constraint. The gap sits in sales DNA, where 88% are weak on supportive beliefs.</li>
-        <li>OMG reports predictive validity in the 95 percent range for its sales-specific assessment, which reads what the interview cannot.</li>
-        <li>Screen for drive and train the skill. In OMG's before-and-after training study of 5,331 salespeople, closing rose 55% while Will to Sell moved 0% to 6%.</li>
+        <li>Test every resume claim: ask how quota was set and which accounts the candidate opened.</li>
+        <li>Add a work sample: a mock discovery call or a real-deal role-play tells you more than any answer.</li>
+        <li>Score answers against a written rubric so every interviewer judges the same way.</li>
+        <li>Vet the assessment before choosing it: built for sales roles, validated against sales performance, and set up for the role.</li>
+        <li>Five sources show a candidate's past employers. None of them alone confirms quota.</li>
       </ul>
-      <a class="readlink" href="guides/the-6-percent-problem.html">Read the full guide &rarr;</a>
+      <a class="readlink" href="guides/how-to-assess-a-salesperson.html" style="margin-right:28px;">Read the full guide &rarr;</a>
+      <a class="readlink" href="for-employers.html">See how assessment fits our process &rarr;</a>
     </article>
 
     <article class="guide reveal" id="assessment-vs-interview">
       <div class="tag">Buyer's guide &middot; Selection method</div>
-      <h2>Sales assessment vs interview: what each screen catches</h2>
+      <h3>Sales assessment vs interview: what each screen catches</h3>
       <p class="ans"><strong>A sales-specific assessment and an interview answer different hiring questions, and selection breaks down when either screen is asked to decide the other's question.</strong> This guide publishes the division of labor: what the OMG screen measures, what the interview alone can verify, and a decision table routing each hiring question to the screen built to decide it.</p>
       <ul class="keypoints">
         <li>The routing table: four screens, the question each decides, what each catches that nothing else does, and what each cannot see.</li>
@@ -905,7 +734,7 @@
 
     <article class="guide reveal" id="assessment-types">
       <div class="tag">Buyer's guide &middot; Selection method</div>
-      <h2>How to choose a sales assessment: the types compared</h2>
+      <h3>How to choose a sales assessment: the types compared</h3>
       <p class="ans"><strong>Choose a sales assessment by the question still open about the candidate, then pick the type built to answer it.</strong> This guide compares seven types of assessment used in sales hiring, what each measures and what each cannot tell you, and routes six common hiring questions to the type built for each.</p>
       <ul class="keypoints">
         <li>The types table: seven assessment types, what each measures, what it cannot tell you, where it earns a place, and the question to ask before using it.</li>
@@ -917,7 +746,7 @@
 
     <article class="guide reveal" id="assessment-checklist">
       <div class="tag">Working document &middot; Selection method</div>
-      <h2>The sales hiring assessment checklist</h2>
+      <h3>The sales hiring assessment checklist</h3>
       <p class="ans"><strong>Run the same 18 checks, in the same order, for every candidate in the role.</strong> The checklist runs in three parts, before the search opens, for each candidate, and before the offer, and says for each check what makes it done, who is responsible, and what to do when it cannot be ticked.</p>
       <ul class="keypoints">
         <li>The checklist: 18 checks from the role profile to the early measures agreed with the hire.</li>
@@ -929,7 +758,7 @@
 
     <article class="guide reveal" id="will-to-sell">
       <div class="tag">Hiring evidence &middot; Assessment science</div>
-      <h2>Will to Sell: why drive is a hiring decision</h2>
+      <h3>Will to Sell: why drive is a hiring decision</h3>
       <p class="ans"><strong>Sales training can improve what a rep knows and how a rep sells. The underlying drive to apply that skill barely changes.</strong> OMG's before-and-after study of 5,331 salespeople shows Will to Sell moved between 0% and 6% after training while tactical skills jumped, which makes drive a hiring input rather than a coaching project.</p>
       <ul class="keypoints">
         <li>The five-marker table: Desire, Commitment, Motivation, Responsibility, and Outlook, with what weak looks like in the first 90 days.</li>
@@ -939,76 +768,9 @@
       <a class="readlink" href="guides/will-to-sell.html">Read the guide &rarr;</a>
     </article>
 
-    <article class="guide reveal" id="leadership-model">
-      <div class="tag">Leadership hiring &middot; Stage-to-model guide</div>
-      <h2>CRO, VP of Sales, or fractional: choosing the sales leadership model</h2>
-      <p class="ans"><strong>The sales-leadership model should follow the revenue motion the company runs today.</strong> This decision guide matches the role to the company's stage with a stage-to-model matrix built on observable operating conditions, including the honest option most guides skip: no full-time hire yet.</p>
-      <ul class="keypoints">
-        <li>The stage-to-model matrix: five stages, the model that fits each, what that leader must own, and the trigger to change model.</li>
-        <li>The failure patterns: the CRO hired too early, the VP hired too late, the fractional engagement treated as permanent, and the best rep promoted by default.</li>
-        <li>The thesis-to-role table for a PE-backed company: which value-creation lever points to a CRO and which to a VP of Sales, with the decision rights to write into the offer.</li>
-        <li>The constant across every model: the leader owns recruiting and builds the talent bench.</li>
-      </ul>
-      <a class="readlink" href="guides/choosing-a-sales-leadership-model.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="fractional-wrong-call">
-      <div class="tag">Sales leadership &middot; Engagement decision</div>
-      <h2>When fractional sales leadership is the wrong call</h2>
-      <p class="ans"><strong>A fractional engagement installs a system. It does not supply capacity, and it does not carry the revenue target past the end of its term.</strong> Eight conditions test whether the instrument fits the problem in front of you, written by a firm that places full-time leaders and says so.</p>
-      <ul class="keypoints">
-        <li>The eight failure conditions, each with what you would observe, why the engagement does not close it, and what does.</li>
-        <li>The six cost lines of unwinding an engagement, what sets the size of each, and which can be designed out at kickoff.</li>
-        <li>For an engagement already running, three checks with what the absence of each means and what it does not mean, plus the conditions under which fractional is the right instrument.</li>
-      </ul>
-      <a class="readlink" href="guides/fractional-sales-leadership-wrong-call.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="founders-first-hires">
-      <div class="tag">Founder guide &middot; The hiring sequence</div>
-      <h2>The founder's first sales hires: #1 through #3</h2>
-      <p class="ans"><strong>Hires #1 through #3 are three different jobs, and each hire has its own precondition.</strong> The hiring-sequence map states what must exist before each offer, what each hire owns, how the founder's job changes, and the failure pattern each hire meets when its precondition is skipped.</p>
-      <ul class="keypoints">
-        <li>Hire #1 tests whether the founder's selling transfers, and requires a documented, founder-proven motion first.</li>
-        <li>Hire #2 proves the process travels across a different selling background and lead mix. Hire #3 turns the group into a managed team.</li>
-        <li>Built on the who-runs-the-system progression from Carlos Garrido's Building a Scalable Sales Team masterclass.</li>
-      </ul>
-      <a class="readlink" href="guides/founders-first-sales-hires.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="revenue-operations-layer">
-      <div class="tag">Org design &middot; The revenue operations layer</div>
-      <h2>Hiring RevOps and sales enablement: scope and sequence</h2>
-      <p class="ans"><strong>RevOps and enablement earn a dedicated hire only after the work each one operates or enables exists.</strong> A scope-and-sequence guide for founders, CEOs, and private equity operating partners: what each role owns, the observable condition that says the work needs a dedicated owner, and the order that works.</p>
-      <ul class="keypoints">
-        <li>The scope split: eight kinds of work, who owns each before a dedicated hire, and the failure pattern when it lands on the wrong desk.</li>
-        <li>Revenue enablement vs revenue operations: how revenue enablement differs from sales enablement by audience, and a handoff table showing what RevOps owns, what enablement owns, and what sales leadership keeps at six shared points.</li>
-        <li>The maturity sequence from Carlos Garrido's Building a Scalable Sales Team masterclass: both disciplines mature long before either becomes a job.</li>
-        <li>The three sequencing errors: RevOps before a working process, enablement before a settled method, and the layer hired as a substitute for sales leadership.</li>
-        <li>The inherited-layer diagnostic: six things post-close diligence finds in a portfolio company, the kind of gap each one names, and the step that fits the remaining hold period.</li>
-        <li>The supply routes: where the capability comes from, what each route supplies, who it answers to, and what each cannot settle.</li>
-        <li>The revenue operating partner check: what a partner can supply, what still needs an owner inside the company, and where investors source candidates.</li>
-        <li>The selection table: how to hire a RevOps or enablement leader on work samples, with what a strong response shows and the risk each one screens out.</li>
-      </ul>
-      <a class="readlink" href="guides/hiring-revenue-operations-and-enablement.html">Read the guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="leader-scorecard">
-      <div class="tag">Selection tools &middot; Interview scorecard</div>
-      <h2>The sales leader interview scorecard</h2>
-      <p class="ans"><strong>The scorecard turns leadership interviews into comparable evidence.</strong> Seven weighted dimensions, answer patterns anchored from 1 to 5, independent scoring before the debrief, and two disqualifiers that end a candidacy regardless of the weighted total.</p>
-      <ul class="keypoints">
-        <li>The instrument itself: coaching evidence and team building carry the heaviest weights, with anchors describing what a 1 and a 5 sound like.</li>
-        <li>The protocol: independent scoring within an hour, thresholds for advancing or exiting, and a re-interview on any dimension where panel scores differ by more than two points.</li>
-        <li>The honest section: what the interview cannot measure, and where assessment evidence carries the decision.</li>
-        <li>The score sheet: two printable pages, one with blank fields for each panelist's scores, evidence, disqualifier checks, and result, and one with the answer patterns.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-leader-interview-scorecard.html">Read the guide &rarr;</a>
-    </article>
-
     <article class="guide reveal" id="account-executive">
       <div class="tag">Sales hiring</div>
-      <h2>How to hire an account executive</h2>
+      <h3>How to hire an account executive</h3>
       <p class="ans"><strong>Read your own closed deals to decide between a mid-market and an enterprise account executive, then write the role brief before the search opens.</strong> This guide sets out the level test, the brief, how to plan the first-year target, and what to look for in each screen.</p>
       <ul class="keypoints">
         <li>Six things to read in your closed deals, the level each points to, and the record to check.</li>
@@ -1020,7 +782,7 @@
 
     <article class="guide reveal" id="ae-scorecard">
       <div class="tag">Selection tools &middot; Interview scorecard</div>
-      <h2>The account executive interview scorecard</h2>
+      <h3>The account executive interview scorecard</h3>
       <p class="ans"><strong>The scorecard turns account executive interviews into comparable evidence.</strong> Seven weighted dimensions for the seller who owns deals from first conversation to close, anchored 1-to-5 answer patterns, independent scoring, and two disqualifiers keyed to track record and prospecting discipline.</p>
       <ul class="keypoints">
         <li>The instrument itself: track record you can verify and prospecting discipline carry the heaviest weights, with anchors describing what a 1 and a 5 sound like.</li>
@@ -1032,7 +794,7 @@
 
     <article class="guide reveal" id="sales-engineer">
       <div class="tag">Technical sales hiring</div>
-      <h2>How to hire a sales engineer</h2>
+      <h3>How to hire a sales engineer</h3>
       <p class="ans"><strong>Confirm from your own deals that technical questions hold them up, or that founders and engineers are doing the technical selling, then write down what the sales engineer owns and what the seller owns.</strong> This guide sets out that check, the split, the tests for technical and selling evidence, and the federal pay figures by industry.</p>
       <ul class="keypoints">
         <li>Five things you see in your deals, what each can point to, and the hire or the internal fix it supports.</li>
@@ -1042,9 +804,22 @@
       <a class="readlink" href="guides/how-to-hire-a-sales-engineer.html">Read the guide &rarr;</a>
     </article>
 
+    <article class="guide reveal" id="leader-scorecard">
+      <div class="tag">Selection tools &middot; Interview scorecard</div>
+      <h3>The sales leader interview scorecard</h3>
+      <p class="ans"><strong>The scorecard turns leadership interviews into comparable evidence.</strong> Seven weighted dimensions, answer patterns anchored from 1 to 5, independent scoring before the debrief, and two disqualifiers that end a candidacy regardless of the weighted total.</p>
+      <ul class="keypoints">
+        <li>The instrument itself: coaching evidence and team building carry the heaviest weights, with anchors describing what a 1 and a 5 sound like.</li>
+        <li>The protocol: independent scoring within an hour, thresholds for advancing or exiting, and a re-interview on any dimension where panel scores differ by more than two points.</li>
+        <li>The honest section: what the interview cannot measure, and where assessment evidence carries the decision.</li>
+        <li>The score sheet: two printable pages, one with blank fields for each panelist's scores, evidence, disqualifier checks, and result, and one with the answer patterns.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-leader-interview-scorecard.html">Read the guide &rarr;</a>
+    </article>
+
     <article class="guide reveal" id="reference-checks">
       <div class="tag">Selection &middot; Final diligence</div>
-      <h2>Reference check questions for sales candidates: what to ask</h2>
+      <h3>Reference check questions for sales candidates: what to ask</h3>
       <p class="ans"><strong>A reference call returns little when it happens late, draws from a list chosen for praise, and relies on questions a former manager can answer with a formula.</strong> This protocol runs the last screen on consent, with ten questions built for sales hires and realistic expectations about employer policy.</p>
       <ul class="keypoints">
         <li>The consent sequence: an approved list, the current manager off it by default, and disclosure control for confidential searches.</li>
@@ -1059,7 +834,7 @@
 
     <article class="guide reveal" id="reference-answers">
       <div class="tag">Selection &middot; Reference answers</div>
-      <h2>Sales reference check questions and answers: what each answer signals</h2>
+      <h3>Sales reference check questions and answers: what each answer signals</h3>
       <p class="ans"><strong>A reference answer is useful when it names something the reference saw the candidate do, and it matches the account the candidate gave in interview.</strong> The answer key for the ten reference questions: the follow-up when an answer stays general, what a supporting answer sounds like, and sample answers read line by line.</p>
       <ul class="keypoints">
         <li>Four readings for every answer: supports the claim, needs the follow-up, conflicts with the candidate's account, or unavailable under company policy.</li>
@@ -1070,25 +845,92 @@
       <a class="readlink" href="guides/sales-reference-check-questions-and-answers.html">Read the guide &rarr;</a>
     </article>
 
-    <article class="guide reveal" id="assess">
-      <div class="tag">Selection</div>
-      <h2>How to assess sales candidates before hiring</h2>
-      <p class="ans"><strong>Assess a sales candidate on evidence the resume cannot supply.</strong> A resume records results, and each result depends on the territory, the product, the accounts inherited, and the comp plan as much as on the person. Run five steps in order: a written role profile, a sales-specific assessment, a structured interview that tests every resume claim, a work sample with live coaching, and scored references.</p>
-      <p>A defensible assessment combines an objective, sales-specific instrument with a real work sample. At Revenue Bench, candidates for selling and sales-leadership roles are assessed with Objective Management Group, and every candidate is screened by a sales operator against the written success profile. The full guide carries the five-step sequence for one candidate, the resume-claim check, the past-employer source table, the trait-evidence matrix, the deal-size filter, the unproven-market evidence table, the assessment-based hiring process, and the sales assessment vetting table.</p>
+    <article class="guide reveal" id="why-fail">
+      <div class="tag">Original analysis &middot; OMG dataset</div>
+      <h3>Why sales hires fail: what 2.4 million assessments show</h3>
+      <p class="ans"><strong>New sales hires rarely fail for lack of effort. They fail in patterns that were visible before the offer.</strong> Our co-founder Steve Swanston, whose firm Swanston Growth Advisors is a Certified Partner of Objective Management Group, analyzed what OMG's dataset, which OMG describes as the largest sales-specific dataset in existence, says about failed hires: five patterns, each measurable, each with a countermeasure.</p>
+      <p>The pool is bottom-heavy, the failing traits are invisible in interviews, capable people land in the wrong roles, objective warnings get overridden, and the first 90 days go unmanaged. In OMG's 2024 validation survey, 100% of candidates flagged "not recommended" who were hired anyway landed in the bottom half of their team.</p>
       <ul class="keypoints">
-        <li>Test every resume claim: ask how quota was set and which accounts the candidate opened.</li>
-        <li>Add a work sample: a mock discovery call or a real-deal role-play tells you more than any answer.</li>
-        <li>Score answers against a written rubric so every interviewer judges the same way.</li>
-        <li>Vet the assessment before choosing it: built for sales roles, validated against sales performance, and set up for the role.</li>
-        <li>Five sources show a candidate's past employers. None of them alone confirms quota.</li>
+        <li>Effort is not the cause: 86% of salespeople have desire, 88% handle rejection well.</li>
+        <li>The warning exists before the offer. In OMG's 2024 validation survey, 72% of recommended hires reached the top half of their sales force, and first-year turnover ran 9% for recommended hires against 33% for candidates the assessment advised against.</li>
+        <li>The fifth pattern is an unmanaged first 90 days. In OMG's coaching study of 11,078 salespeople, 1 in 10 was coached several times a week.</li>
+        <li>A ten-question audit shows which of the five patterns your own hiring process lets through.</li>
       </ul>
-      <a class="readlink" href="guides/how-to-assess-a-salesperson.html" style="margin-right:28px;">Read the full guide &rarr;</a>
-      <a class="readlink" href="for-employers.html">See how assessment fits our process &rarr;</a>
+      <a class="readlink" href="guides/why-sales-hires-fail.html">Read the full analysis &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="six-percent">
+      <div class="tag">Sales talent data</div>
+      <h3>The 6% problem: what the data says about sales talent</h3>
+      <p class="ans"><strong>Across what OMG describes as the largest sales-specific dataset in existence, only 6% are elite and half are weak.</strong> In Revenue Bench's view, that distribution, 6% elite, 11% strong, 33% serviceable, 50% weak, is a reason to test candidates before trusting an instinct read. In OMG's data, the tiers a hiring manager wants are the smallest, and the traits that separate them from the weakest tier are hard to see in an interview.</p>
+      <p>The problem is rarely effort. About 86% of salespeople have desire and 88% handle rejection well. The gap is in sales DNA, where 88% are weak on supportive beliefs, and an interview cannot see it. <a href="guides/the-6-percent-problem.html#gap">The sales talent gap table</a> sets each competency's prevalence beside its change after training. A hiring manager's read alone picks a top performer about 20% of the time, in research circulated through OMG's partner network by the firm Big Swift Kick.</p>
+      <ul class="keypoints">
+        <li>In OMG's data, effort is rarely the constraint. The gap sits in sales DNA, where 88% are weak on supportive beliefs.</li>
+        <li>OMG reports predictive validity in the 95 percent range for its sales-specific assessment, which reads what the interview cannot.</li>
+        <li>Screen for drive and train the skill. In OMG's before-and-after training study of 5,331 salespeople, closing rose 55% while Will to Sell moved 0% to 6%.</li>
+      </ul>
+      <a class="readlink" href="guides/the-6-percent-problem.html">Read the full guide &rarr;</a>
+    </article>
+
+    <div class="guide-group" id="guides-leader">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Hiring or replacing a sales leader</h2>
+    </div>
+
+    <article class="guide reveal" id="inherited-leader">
+      <div class="tag">Sales leadership &middot; Post-close decision</div>
+      <h3>The sales leader you inherited: keep, coach, or replace</h3>
+      <p class="ans"><strong>An inherited revenue result is evidence about the company and only partly evidence about the leader.</strong> This guide separates the person from the system they inherited, names what an evaluation reads that a performance history cannot, and routes the evidence to keep, keep with defined support, or replace.</p>
+      <ul class="keypoints">
+        <li>The six-gate decision tree, with an explicit route out of every gate.</li>
+        <li>The four questions that separate the leader's contribution from numbers produced under a previous owner.</li>
+        <li>The two doors: a leader who was never taught the method, against a leader who knows it and does not run it.</li>
+        <li>The written support test, and the transition cost of replacing on a hunch.</li>
+      </ul>
+      <a class="readlink" href="guides/inherited-sales-leader-keep-coach-replace.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="counteroffer-decision">
+      <div class="tag">Sales leadership &middot; Retention decision</div>
+      <h3>Your VP of Sales resigned: should you counteroffer?</h3>
+      <p class="ans"><strong>A counteroffer is a hiring decision priced at a premium.</strong> This guide applies the standard you would use for the replacement search to the leader already in the role, separates a pull the company can answer from a push it cannot, and prices what each available instrument buys.</p>
+      <ul class="keypoints">
+        <li>The seven-question decision table, with the evidence that settles each one.</li>
+        <li>The three instruments compared: the counteroffer, the retention agreement, and the accepted resignation.</li>
+        <li>What the one published survey of employer counteroffer practice found, and what the widely repeated retention figure does not rest on.</li>
+        <li>The window a counteroffer spends, and why the search preparation starts either way.</li>
+      </ul>
+      <a class="readlink" href="guides/vp-of-sales-resigned-counteroffer.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="leadership-model">
+      <div class="tag">Leadership hiring &middot; Stage-to-model guide</div>
+      <h3>CRO, VP of Sales, or fractional: choosing the sales leadership model</h3>
+      <p class="ans"><strong>The sales-leadership model should follow the revenue motion the company runs today.</strong> This decision guide matches the role to the company's stage with a stage-to-model matrix built on observable operating conditions, including the honest option most guides skip: no full-time hire yet.</p>
+      <ul class="keypoints">
+        <li>The stage-to-model matrix: five stages, the model that fits each, what that leader must own, and the trigger to change model.</li>
+        <li>The failure patterns: the CRO hired too early, the VP hired too late, the fractional engagement treated as permanent, and the best rep promoted by default.</li>
+        <li>The thesis-to-role table for a PE-backed company: which value-creation lever points to a CRO and which to a VP of Sales, with the decision rights to write into the offer.</li>
+        <li>The constant across every model: the leader owns recruiting and builds the talent bench.</li>
+      </ul>
+      <a class="readlink" href="guides/choosing-a-sales-leadership-model.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="fractional-wrong-call">
+      <div class="tag">Sales leadership &middot; Engagement decision</div>
+      <h3>When fractional sales leadership is the wrong call</h3>
+      <p class="ans"><strong>A fractional engagement installs a system. It does not supply capacity, and it does not carry the revenue target past the end of its term.</strong> Eight conditions test whether the instrument fits the problem in front of you, written by a firm that places full-time leaders and says so.</p>
+      <ul class="keypoints">
+        <li>The eight failure conditions, each with what you would observe, why the engagement does not close it, and what does.</li>
+        <li>The six cost lines of unwinding an engagement, what sets the size of each, and which can be designed out at kickoff.</li>
+        <li>For an engagement already running, three checks with what the absence of each means and what it does not mean, plus the conditions under which fractional is the right instrument.</li>
+      </ul>
+      <a class="readlink" href="guides/fractional-sales-leadership-wrong-call.html">Read the guide &rarr;</a>
     </article>
 
     <article class="guide reveal" id="hire-leader">
       <div class="tag">Sales leadership</div>
-      <h2>How to hire a VP of Sales or sales manager</h2>
+      <h3>How to hire a VP of Sales or sales manager</h3>
       <p class="ans"><strong>Decide which of four mandates the VP must carry, builder, scaler, fixer, or successor, before the search opens.</strong> Then do not default to promoting your top seller. The skills that make a great individual contributor, closing instinct and personal ownership of the deal, are not the skills that make a great manager: coaching, patience with underperformance, and the willingness to win through other people. Promote the wrong rep and you lose your best seller and gain a struggling manager.</p>
       <p>Interview for evidence of developing people, not for war stories. Ask a candidate to walk you through how they coached a specific rep out of a slump, how they ran a weekly one-on-one, and what part of management they dislike. Vague answers signal vague coaching.</p>
       <ul class="keypoints">
@@ -1100,9 +942,35 @@
       <a class="readlink" href="guides/how-to-hire-a-vp-of-sales.html">Read the full guide &rarr;</a>
     </article>
 
+    <article class="guide reveal" id="promote-rep">
+      <div class="tag">Original analysis &middot; OMG dataset</div>
+      <h3>Should you promote your best rep into sales management?</h3>
+      <p class="ans"><strong>The default move is to promote the top seller, and the data argues for measuring first.</strong> Our co-founder Steve Swanston, whose firm Swanston Growth Advisors is a Certified Partner of Objective Management Group, analyzes the promotion decision against OMG's evaluation of 44,493 sales managers: only 9% were strong in all three coaching qualities, and that strength can be assessed before a promotion.</p>
+      <ul class="keypoints">
+        <li>In OMG's evaluation of 44,493 sales managers, those strong in all three coaching qualities have 80% more elite salespeople on their teams, a comparison of manager groups that does not show the qualities as the cause.</li>
+        <li>Reps coached several times a week scored 17 percentile points higher than reps never coached, a comparison of groups coached at different cadences that does not show coaching as the cause, and only about 10% get that cadence.</li>
+        <li>The four-move decision: assess for the management job, look for developing behavior, keep a dual track, coach the transition.</li>
+      </ul>
+      <a class="readlink" href="guides/should-you-promote-your-best-rep.html">Read the full analysis &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="confidential-vp">
+      <div class="tag">Sales leadership &middot; Confidential search</div>
+      <h3>How to replace a VP of Sales confidentially</h3>
+      <p class="ans"><strong>When a VP of Sales is failing but still in the role, a public search can cost more than it fixes.</strong> This guide covers confirming the replacement decision on assessment evidence, a stage-by-stage confidentiality protocol that keeps the search contained until the change is a completed decision, and the eight routes that expose a contained search in practice.</p>
+      <ul class="keypoints">
+        <li>The confidential replacement protocol: the risk, who is read in, and the control at every stage.</li>
+        <li>Why the search stays confidential: team stability, market signal, investor confidence, and fairness to the incumbent.</li>
+        <li>How assessment before interviews keeps the panel small and the shortlist short.</li>
+        <li>The eight exposure routes, each with its early signal and containment move, the circle record of who knows, and what to do once a search is exposed.</li>
+        <li>The seven incumbent employment terms to read with counsel before the search opens, and when to settle each.</li>
+      </ul>
+      <a class="readlink" href="guides/confidential-vp-of-sales-replacement.html">Read the guide &rarr;</a>
+    </article>
+
     <article class="guide reveal" id="leader-30-60-90">
       <div class="tag">Management tools &middot; Onboarding scorecard</div>
-      <h2>The 30-60-90 day plan for a new sales leader, as a scorecard</h2>
+      <h3>The 30-60-90 day plan for a new sales leader, as a scorecard</h3>
       <p class="ans"><strong>A new sales leader's first quarter sets up the year that follows.</strong> This scorecard gives the employer fifteen milestones across three gate reviews, agreed before day one and scored on evidence: what the leader learns by day 30, installs by day 60, and owns by day 90.</p>
       <ul class="keypoints">
         <li>The instrument itself: each milestone carries what met looks like, the evidence to ask for, and what a miss signals.</li>
@@ -1112,9 +980,273 @@
       <a class="readlink" href="guides/sales-leader-30-60-90-scorecard.html">Read the guide &rarr;</a>
     </article>
 
+    <div class="guide-group" id="guides-team">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Deciding what the team should look like</h2>
+    </div>
+
+    <article class="guide reveal" id="founders-first-hires">
+      <div class="tag">Founder guide &middot; The hiring sequence</div>
+      <h3>The founder's first sales hires: #1 through #3</h3>
+      <p class="ans"><strong>Hires #1 through #3 are three different jobs, and each hire has its own precondition.</strong> The hiring-sequence map states what must exist before each offer, what each hire owns, how the founder's job changes, and the failure pattern each hire meets when its precondition is skipped.</p>
+      <ul class="keypoints">
+        <li>Hire #1 tests whether the founder's selling transfers, and requires a documented, founder-proven motion first.</li>
+        <li>Hire #2 proves the process travels across a different selling background and lead mix. Hire #3 turns the group into a managed team.</li>
+        <li>Built on the who-runs-the-system progression from Carlos Garrido's Building a Scalable Sales Team masterclass.</li>
+      </ul>
+      <a class="readlink" href="guides/founders-first-sales-hires.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="revenue-operations-layer">
+      <div class="tag">Org design &middot; The revenue operations layer</div>
+      <h3>Hiring RevOps and sales enablement: scope and sequence</h3>
+      <p class="ans"><strong>RevOps and enablement earn a dedicated hire only after the work each one operates or enables exists.</strong> A scope-and-sequence guide for founders, CEOs, and private equity operating partners: what each role owns, the observable condition that says the work needs a dedicated owner, and the order that works.</p>
+      <ul class="keypoints">
+        <li>The scope split: eight kinds of work, who owns each before a dedicated hire, and the failure pattern when it lands on the wrong desk.</li>
+        <li>Revenue enablement vs revenue operations: how revenue enablement differs from sales enablement by audience, and a handoff table showing what RevOps owns, what enablement owns, and what sales leadership keeps at six shared points.</li>
+        <li>The maturity sequence from Carlos Garrido's Building a Scalable Sales Team masterclass: both disciplines mature long before either becomes a job.</li>
+        <li>The three sequencing errors: RevOps before a working process, enablement before a settled method, and the layer hired as a substitute for sales leadership.</li>
+        <li>The inherited-layer diagnostic: six things post-close diligence finds in a portfolio company, the kind of gap each one names, and the step that fits the remaining hold period.</li>
+        <li>The supply routes: where the capability comes from, what each route supplies, who it answers to, and what each cannot settle.</li>
+        <li>The revenue operating partner check: what a partner can supply, what still needs an owner inside the company, and where investors source candidates.</li>
+        <li>The selection table: how to hire a RevOps or enablement leader on work samples, with what a strong response shows and the risk each one screens out.</li>
+      </ul>
+      <a class="readlink" href="guides/hiring-revenue-operations-and-enablement.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="bench">
+      <div class="tag">Talent strategy</div>
+      <h3>Building a sales talent bench</h3>
+      <p class="ans"><strong>Recruitment is the leader's prospecting.</strong> Companies that recruit only when a role opens start every search from zero while the territory sits uncovered. The guide publishes the bench coverage map, Revenue Bench's own instrument: the four exposures that open sales seats, the signal each is live, what bench-ready coverage means, and the check that it holds up.</p>
+      <p>This is the model Revenue Bench runs on behalf of clients. We source continuously and maintain a pre-vetted bench of sellers and sales leaders, so when a role opens, ready talent is already matched to the selling environment. For a multi-company operator, the bench is built once at fund level and deployed per company.</p>
+      <ul class="keypoints">
+        <li>Map coverage against four exposures: planned growth seats, predictable attrition, key-person concentration, and leadership succession.</li>
+        <li>A working bench is assessed people, recent contact, and a match to the selling environment.</li>
+        <li>The bench becomes a standing engine when hiring repeats and onboarding is structured.</li>
+      </ul>
+      <a class="readlink" href="guides/building-a-sales-talent-bench.html" style="margin-right:28px;">Read the full guide &rarr;</a>
+      <a class="readlink" href="private-equity.html">For PE portfolios: hire a revenue leader across companies &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="comp">
+      <div class="tag">Compensation</div>
+      <h3>Sales compensation benchmarks for 2026</h3>
+      <p class="ans"><strong>Every sales compensation plan rests on two numbers: the market rate for the role and what the company can afford per dollar of new revenue.</strong> The guide publishes US sales pay averages, percentiles, and industry cuts, software publishers included, from the federal wage survey, May 2025, then shows which kind of compensation benchmark can settle which pricing decision, with a worked plan ledger and a role-design table. Vendor earnings tables stay off the page, because a benchmark without a source, a sample, and a date cannot price a role.</p>
+      <ul class="keypoints">
+        <li>Anchor on the market rate and total sales cost as a share of new revenue. Revenue Bench's working range is 15% to 25%.</li>
+            <li>The federal wage survey reports pay received, with commission and incentive pay included. It does not report target earnings.</li>
+        <li>In the May 2025 federal figures, sales managers averaged $164,350 against a median of $148,270.</li>
+        <li>By industry, sales-manager medians sit within $30,480 of each other across six industries, while pay inside any one industry spreads at least $81,430 across its middle half.</li>
+        <li>Benchmark one sales role in eight steps, each leaving a written output, so the range and the offer figure trace back to evidence.</li>
+        <li>Match the base-variable mix to what the person directly controls.</li>
+        <li>Set quota the median performer can meaningfully reach, and pay accelerators above 100% of plan with no cap.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-compensation-benchmarks-2026.html">Read the full guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="saas-comp">
+      <div class="tag">Compensation</div>
+      <h3>SaaS sales compensation benchmarks</h3>
+      <p class="ans"><strong>The Bridge Group publishes SDR and account executive on-target earnings with a stated sample and collection period.</strong> The guide sets The Bridge Group's SDR and account executive figures beside the federal pay rows for sales managers at software companies, keeps on-target earnings and pay received apart, and gives a source map and a five-step offer check.</p>
+      <ul class="keypoints">
+        <li>The Bridge Group's 2025 SDR report puts median SDR on-target earnings at $80,000, split $55,000 base and $25,000 variable, across 351 B2B companies, 83% of them SaaS.</li>
+        <li>Its 2026 AE report puts median AE on-target earnings at $200,000 across 158 B2B companies, and the SaaS companies in that sample reported a median quota of $875,000.</li>
+        <li>In the May 2025 federal figures, sales managers' median pay received was $168,370 at software publishers and $180,460 in computer systems design and related services.</li>
+        <li>Compare on-target earnings with on-target earnings, and pay received with pay received.</li>
+      </ul>
+      <a class="readlink" href="guides/saas-sales-compensation-benchmarks.html">Read the full guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="comp-surveys">
+      <div class="tag">Compensation</div>
+      <h3>Sales compensation surveys compared</h3>
+      <p class="ans"><strong>Of the surveys this site has read at source, three publish their sample, period and method on a public page: the federal OEWS survey and The Bridge Group's AE and SDR reports.</strong> The guide maps seven kinds of compensation survey by who answers, what each measures and what each publisher sells, and gives an eight-question test to run on any survey before a figure from it enters an offer.</p>
+      <ul class="keypoints">
+        <li>The federal OEWS May 2025 estimates draw on a sample of about 1.1 million establishments and measure pay received, commissions included.</li>
+        <li>The Bridge Group's 2026 AE report covers 158 B2B companies surveyed in the first and second quarters of 2026 and reports on-target earnings.</li>
+        <li>Ask who answered, how many, when, what the figure measures, which statistic, how the job was matched, who is left out, and what the publisher sells.</li>
+        <li>Compare an offer with each survey only in the same measure, and never average figures with different measures.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-compensation-surveys-compared.html">Read the full guide &rarr;</a>
+    </article>
+
+    <div class="guide-group" id="guides-portfolio">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Hiring inside a deal or a portfolio company</h2>
+    </div>
+
+    <article class="guide reveal" id="pe-playbook">
+      <div class="tag">For operating partners &middot; PE series</div>
+      <h3>The private equity operating partner's sales-hiring playbook</h3>
+      <p class="ans"><strong>The four-phase governance model sets ownership for sales hiring across the hold, and the quarterly sales-hiring audit defines the evidence an operating partner checks in each portfolio company.</strong> The playbook runs from diligence through exit preparation, with the assessment evidence, guarantee terms, and ownership lines an operating partner can apply portfolio-wide.</p>
+      <ul class="keypoints">
+        <li>The governance table: what to assess, what runs, and who owns it at each phase of the hold.</li>
+        <li>The eight sales-hiring decisions that can come up after close, with the evidence to pull first and the guide for each.</li>
+        <li>The quarterly sales-hiring audit: six items, the evidence to request for each, and who closes each gap.</li>
+        <li>The turnover arithmetic across a portfolio: 9% vs 33% first-year turnover in OMG's 2024 validation survey, read as selection evidence.</li>
+        <li>What to demand from any search partner, including Revenue Bench's published guarantee terms.</li>
+      </ul>
+      <a class="readlink" href="guides/private-equity-sales-hiring-playbook.html">Read the playbook &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="due-diligence">
+      <div class="tag">Private equity</div>
+      <h3>Sales team due diligence for private equity buyers</h3>
+      <p class="ans"><strong>Diligence tests the market and the pipeline math, while the team the plan depends on often rests on management's word.</strong> This guide answers how much enterprise value sits with one or two salespeople, and shows the buyer how to compute that figure from the target's own records.</p>
+      <ul class="keypoints">
+        <li>The pre-LOI checklist: what the data room, public sources, and management meetings answer before exclusivity.</li>
+        <li>Six data-room tests for pipeline quality and the sales process at an acquisition target, and the deal sample that confirms the pipeline against records kept outside the CRM.</li>
+        <li>The five-gate seller-concentration test: share, contract term, account origination, succession, and written restraint, because concentration is the revenue that does not survive a departure.</li>
+        <li>The exposure arithmetic, worked through: at-risk revenue, then at-risk contribution, then exposure to enterprise value at the buyer's own entry multiple.</li>
+        <li>Why no discount range is published here, and what a sales-specific assessment adds between the LOI and close.</li>
+        <li>Who provides sales team and quota attainment assessment during due diligence: Revenue Bench's assessment of the leader and team between the LOI and close, and six reads of the attainment record the deal team runs from the data room.</li>
+        <li>Where a PE team can hire sales due diligence specialists, with six diligence questions, who can answer each, what to settle before the work starts, and the four channels a deal team finds them through.</li>
+        <li>An interactive calculator that runs the exposure arithmetic on your own target's figures and copies the result for the IC memo.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-team-due-diligence.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="first-100-days">
+      <div class="tag">Private equity</div>
+      <h3>The first 100 days: rebuilding a portfolio company's sales team</h3>
+      <p class="ans"><strong>The value-creation plan has dates before the new owner has tested the sales organization expected to deliver it.</strong> This guide sequences the post-close sales decisions: which one closes in which window, the evidence each rests on, who owns it, and what running them out of order costs.</p>
+      <ul class="keypoints">
+        <li>The 100-day sequence: six overlapping windows from the revenue-math reconciliation to a written operating standard.</li>
+        <li>Why the sales leader decision closes inside 30 days, before any seat change below it.</li>
+        <li>What a team baseline answers that a performance history cannot, and the distribution to expect (OMG: 6% elite, 11% strong, 33% serviceable, 50% weak).</li>
+      </ul>
+      <a class="readlink" href="guides/first-100-days-portfolio-sales-team.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="add-on-integration">
+      <div class="tag">Private equity</div>
+      <h3>Integrating two sales teams after an add-on acquisition</h3>
+      <p class="ans"><strong>After an add-on closes, the platform owns two sales teams and usually two sales leaders.</strong> This guide puts the leadership and hiring decisions in order, from who leads the combined team to when a search opens.</p>
+      <ul class="keypoints">
+        <li>The add-on integration sequence: seven decisions, who decides each, what to read first, and what goes wrong if it slips.</li>
+        <li>The four options for leading the combined team, each with when it fits, what it puts at risk, and the evidence that settles it.</li>
+        <li>Why the company assesses the platform's own team on the same instrument as the add-on's.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-team-integration-after-add-on-acquisition.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="revops-or-leader">
+      <div class="tag">Private equity</div>
+      <h3>RevOps hire or sales leader: which a portfolio company should hire first</h3>
+      <p class="ans"><strong>When a PE-backed company can fund one revenue hire, who owns the revenue target today decides it.</strong> This guide reads what the board sees, points each symptom to the hire that owns the fix, and sets the order of the two hires by situation.</p>
+      <ul class="keypoints">
+        <li>Six board symptoms, the hire that owns each fix, what to read before deciding, and what the other hire would do with the same problem.</li>
+        <li>The order of the two hires in six situations, including the two where the answer is to hire nobody yet.</li>
+        <li>Three checks that show when a RevOps title is covering a sales leadership gap.</li>
+      </ul>
+      <a class="readlink" href="guides/revops-hire-or-sales-leader-portfolio-company.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="improving-forecasting">
+      <div class="tag">Private equity</div>
+      <h3>Improving sales forecasting at a PE-backed company: who fixes which part</h3>
+      <p class="ans"><strong>The people who improve a portfolio company's sales forecast are mostly already on the payroll.</strong> This guide follows the forecast from a seller's deal record to the board pack, names who owns the repair at each link, and sets out what each kind of outside help can and cannot fix.</p>
+      <ul class="keypoints">
+        <li>Six links in the forecast, how a break shows up, the evidence to pull, who owns the repair, and whether a hire is the repair.</li>
+        <li>Seven kinds of help compared, unranked, with what each cannot repair and what to settle before engaging it.</li>
+        <li>Four records that show whether the forecast is improving, with no published accuracy target.</li>
+      </ul>
+      <a class="readlink" href="guides/improving-sales-forecasting-pe-backed-company.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="revenue-operating-partner">
+      <div class="tag">Private equity</div>
+      <h3>What a revenue operating partner does when a company has no senior revenue leader</h3>
+      <p class="ans"><strong>A revenue operating partner can support a company with no CRO or VP of Sales, and someone inside the company still owns the revenue target.</strong> This guide splits the work area by area, sets out the terms to write before the partner starts, and lists the questions that show whether an engagement bridges to a permanent leader hire.</p>
+      <ul class="keypoints">
+        <li>Ten areas of work, what the partner can hold, who holds each one until the permanent leader starts, and what passes to that leader.</li>
+        <li>Nine engagement terms and what happens when each is left out, including the partner's role in the leader search.</li>
+        <li>Six questions to put to a partner, with the answers that fit a bridge and the answers that point to a standing replacement.</li>
+      </ul>
+      <a class="readlink" href="guides/revenue-operating-partner-without-sales-leader.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="accelerating-revenue">
+      <div class="tag">Private equity</div>
+      <h3>Accelerating revenue at a PE-backed company in the first 90 days</h3>
+      <p class="ans"><strong>Inside 90 days, most of a portfolio company's revenue comes from the sellers and the deals it already has.</strong> This guide sets seven options side by side by what each can and cannot show by day 90, and lists the evidence an operating partner can put in front of the board.</p>
+      <ul class="keypoints">
+        <li>Seven options, from the sales leader decision to a revenue operating partner, with when each can start and who you bring in.</li>
+        <li>The timing arithmetic for a seller search and a sales leader search inside one quarter.</li>
+        <li>Seven signals for the day-90 board, what each can show, and what it does not prove.</li>
+      </ul>
+      <a class="readlink" href="guides/accelerating-revenue-pe-backed-company.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="interim-sales-leadership">
+      <div class="tag">Private equity</div>
+      <h3>Interim sales leadership at a PE-backed company: when to bring one in and what to write down</h3>
+      <p class="ans"><strong>An interim sales leader holds the authority of the role until the permanent leader starts.</strong> This guide sets five ways to cover the role side by side, tests whether an outside interim leader is the right call, and lists the decisions an interim leader leaves to the permanent leader.</p>
+      <ul class="keypoints">
+        <li>Five ways to cover the role, from an internal acting leader to an outside interim leader, with when each fits and where it breaks.</li>
+        <li>Six questions that point toward an outside interim leader or toward internal cover while the permanent search runs.</li>
+        <li>Nine decisions, what the interim leader can decide on each, and what waits for the permanent leader or needs sign-off.</li>
+      </ul>
+      <a class="readlink" href="guides/interim-sales-leader-pe-backed-company.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="pe-comp">
+      <div class="tag">Private equity &middot; Offer structure</div>
+      <h3>Sales-leader compensation in a PE-backed company</h3>
+      <p class="ans"><strong>A sponsor-backed package is written against the hold period from investment to liquidity.</strong> The package-structure table sets out six components by what each is for, how sponsor ownership changes its behavior, the question a candidate will bring to it, and the failure pattern when the terms are weak.</p>
+      <ul class="keypoints">
+        <li>Equity participation is tied to a liquidity event and to where the sponsor's return lands, so tenure alone does not establish its value.</li>
+        <li>Ramp protection is priced against how long the company expects the leader to take before the role pays for itself.</li>
+        <li>Carries the Cost, Fear, and Hero Complex under-leveling pattern from Carlos Garrido's Building a Scalable Sales Team masterclass.</li>
+      </ul>
+      <a class="readlink" href="guides/pe-sales-leader-compensation.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="pe-mistakes">
+      <div class="tag">Private equity &middot; Deal-team diligence</div>
+      <h3>The sales-hiring mistakes PE deal teams repeat</h3>
+      <p class="ans"><strong>Eight repeated errors, each with the event where its cost surfaces and the evidence check that closes it.</strong> The repeated-mistake ledger connects a belief formed during diligence or hiring with the moment it reaches the numbers, and the sales-risk block turns the eight into assertion lines for the investment committee memo.</p>
+      <ul class="keypoints">
+        <li>The timing model: when a mistake made at diligence shows up, from the first full quarter to the first replacement.</li>
+        <li>A printable sales-risk block for the IC memo, eight assertions with the evidence each one requires.</li>
+        <li>Carries the operating thesis from Carlos Garrido's Building a Scalable Sales Team masterclass, credited.</li>
+      </ul>
+      <a class="readlink" href="guides/pe-sales-hiring-mistakes.html">Read the guide &rarr;</a>
+    </article>
+
+    <div class="guide-group" id="guides-in-place">
+      <div class="eyebrow">Guide summaries</div>
+      <h2>Assessing a team or fixing a hire that is already in place</h2>
+    </div>
+
+    <article class="guide reveal" id="existing-team">
+      <div class="tag">Sales team assessment</div>
+      <h3>How to assess the sales team you already have</h3>
+      <p class="ans"><strong>A sales team assessment checks the plan, the company's conditions and the manager before it judges any seller.</strong> This guide sets the order, shows what the team's results point to, and ends in a written decision on each seller.</p>
+      <ul class="keypoints">
+        <li>Five things to read in order, with what to gather, the question each one answers, and what it cannot tell you.</li>
+        <li>Seven patterns in a team's results, what each points to, and the record that could prove the reading wrong.</li>
+        <li>Seven findings on a seller, the decision each supports, and what the evidence does not support.</li>
+      </ul>
+      <a class="readlink" href="guides/how-to-assess-an-existing-sales-team.html">Read the guide &rarr;</a>
+    </article>
+
+    <article class="guide reveal" id="not-working-out">
+      <div class="tag">The recovery path</div>
+      <h3>What to do when a new sales hire is not working out</h3>
+      <p class="ans"><strong>Check the company's side first, put the gap in writing, and read the evidence at day 90. If it stays flat, assess the seller, then coach or decide.</strong> The guide covers the company audit, five causes of weak output, the decision sequence, and what each branch costs.</p>
+      <ul class="keypoints">
+        <li>What to do when a new sales hire is not working out, in six steps, and what the company checks first when the hire misses an onboarding gate before day 90.</li>
+        <li>The fair-test audit: the seven things the company owed the hire, and what it means when three are missing.</li>
+        <li>In OMG's data, Will to Sell moves 0% to 6% after training, so drive is a hiring decision.</li>
+        <li>What coaching, replacing, and waiting each cost, and what changes in the search if the answer is replace.</li>
+      </ul>
+      <a class="readlink" href="guides/sales-hire-not-working-out.html">Read the full guide &rarr;</a>
+    </article>
+
     <article class="guide reveal" id="onboarding">
       <div class="tag">Onboarding</div>
-      <h2>The 90-day sales onboarding plan: ramp a new hire to quota</h2>
+      <h3>The 90-day sales onboarding plan: ramp a new hire to quota</h3>
       <p class="ans"><strong>A new sales hire should be generating pipeline by day 30 and carrying real quota by day 90.</strong> A ramp built only on a week of product training can leave the hire short of those marks. Revenue Bench recommends a structured first 90 days with a coach who meets the new hire weekly and reports to the hiring manager. The coach gives a read on the hire's fit and aptitude inside the 90-day window, so a mis-hire is identified early and its impact contained.</p>
       <div class="stat-strip">
         <div class="stat-cell"><div class="num">+9</div><div class="lab">Sales Percentile point gap between salespeople coached weekly and salespeople never coached, a group comparison that does not establish cause. About 20% get weekly coaching. OMG's coaching study, n=11,078.</div></div>
@@ -1131,78 +1263,6 @@
         <li>The new-rep pipeline check: review sourcing, deal progression and forecast evidence at days 30, 60 and 90 against the CRM record, sized from company figures.</li>
       </ul>
       <a class="readlink" href="guides/90-day-sales-onboarding-plan.html">Read the full guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="partner">
-      <div class="tag">Recruiting strategy</div>
-      <h2>Sales recruiter vs hiring in-house: how to choose</h2>
-      <p class="ans"><strong>Use a specialist when the role is revenue-critical and a mis-hire is expensive.</strong> Volume roles can stay in-house where repetition supports a current scorecard, productive sourcing channels, and a trained selection team.</p>
-      <p>The guide publishes four instruments, all Revenue Bench's own. The break-even worksheet counts the hires a year at which an in-house recruiting function costs less than paying a specialist for the same hires, from the company's own records. The five conditions test asks whether an in-house search has the capability: the signal you have each condition, what its absence costs, and the check before you decide. The capacity check asks whether the recruiting function can absorb this one search now, read from six inputs the company already holds. The side-by-side comparison sets the two routes against each other on six questions.</p>
-      <ul class="keypoints">
-        <li>A company can pass all five conditions and still lack the capacity to absorb this search this quarter. A company that has filled this exact profile three or more times in the last 12 months is usually looking at an in-house search.</li>
-        <li>The side-by-side comparison sets an in-house search against a specialist on six questions, including who carries the cost when no hire is made and when a hire fails early. A company can run both routes at once, decided per profile.</li>
-        <li>The break-even worksheet uses your company's own records to find the annual hiring count above which in-house costs less per hire, with adjustments for the open seat and an early failure.</li>
-        <li>The selling-environment match tests transfer across buyer level, deal size, cycle length, competition, and price position.</li>
-        <li>The 2025 SHRM Benchmarking Survey reports that only 20% of organizations track quality of hire, so most companies cannot grade either route after the fact and the comparison gets settled on cost.</li>
-        <li>Revenue Bench uses $200,000 to $250,000 as its working figure for a revenue-role mis-hire; DePaul's third-party research puts sales turnover near $49,508, roughly $115,000 fully loaded.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-recruiter-vs-in-house.html">Read the full guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="bench">
-      <div class="tag">Talent strategy</div>
-      <h2>Building a sales talent bench</h2>
-      <p class="ans"><strong>Recruitment is the leader's prospecting.</strong> Companies that recruit only when a role opens start every search from zero while the territory sits uncovered. The guide publishes the bench coverage map, Revenue Bench's own instrument: the four exposures that open sales seats, the signal each is live, what bench-ready coverage means, and the check that it holds up.</p>
-      <p>This is the model Revenue Bench runs on behalf of clients. We source continuously and maintain a pre-vetted bench of sellers and sales leaders, so when a role opens, ready talent is already matched to the selling environment. For a multi-company operator, the bench is built once at fund level and deployed per company.</p>
-      <ul class="keypoints">
-        <li>Map coverage against four exposures: planned growth seats, predictable attrition, key-person concentration, and leadership succession.</li>
-        <li>A working bench is assessed people, recent contact, and a match to the selling environment.</li>
-        <li>The bench becomes a standing engine when hiring repeats and onboarding is structured.</li>
-      </ul>
-      <a class="readlink" href="guides/building-a-sales-talent-bench.html" style="margin-right:28px;">Read the full guide &rarr;</a>
-      <a class="readlink" href="private-equity.html">For PE portfolios: hire a revenue leader across companies &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="comp">
-      <div class="tag">Compensation</div>
-      <h2>Sales compensation benchmarks for 2026</h2>
-      <p class="ans"><strong>Every sales compensation plan rests on two numbers: the market rate for the role and what the company can afford per dollar of new revenue.</strong> The guide publishes US sales pay averages, percentiles, and industry cuts, software publishers included, from the federal wage survey, May 2025, then shows which kind of compensation benchmark can settle which pricing decision, with a worked plan ledger and a role-design table. Vendor earnings tables stay off the page, because a benchmark without a source, a sample, and a date cannot price a role.</p>
-      <ul class="keypoints">
-        <li>Anchor on the market rate and total sales cost as a share of new revenue. Revenue Bench's working range is 15% to 25%.</li>
-            <li>The federal wage survey reports pay received, with commission and incentive pay included. It does not report target earnings.</li>
-        <li>In the May 2025 federal figures, sales managers averaged $164,350 against a median of $148,270.</li>
-        <li>By industry, sales-manager medians sit within $30,480 of each other across six industries, while pay inside any one industry spreads at least $81,430 across its middle half.</li>
-        <li>Benchmark one sales role in eight steps, each leaving a written output, so the range and the offer figure trace back to evidence.</li>
-        <li>Match the base-variable mix to what the person directly controls.</li>
-        <li>Set quota the median performer can meaningfully reach, and pay accelerators above 100% of plan with no cap.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-compensation-benchmarks-2026.html">Read the full guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="saas-comp">
-      <div class="tag">Compensation</div>
-      <h2>SaaS sales compensation benchmarks</h2>
-      <p class="ans"><strong>The Bridge Group publishes SDR and account executive on-target earnings with a stated sample and collection period.</strong> The guide sets The Bridge Group's SDR and account executive figures beside the federal pay rows for sales managers at software companies, keeps on-target earnings and pay received apart, and gives a source map and a five-step offer check.</p>
-      <ul class="keypoints">
-        <li>The Bridge Group's 2025 SDR report puts median SDR on-target earnings at $80,000, split $55,000 base and $25,000 variable, across 351 B2B companies, 83% of them SaaS.</li>
-        <li>Its 2026 AE report puts median AE on-target earnings at $200,000 across 158 B2B companies, and the SaaS companies in that sample reported a median quota of $875,000.</li>
-        <li>In the May 2025 federal figures, sales managers' median pay received was $168,370 at software publishers and $180,460 in computer systems design and related services.</li>
-        <li>Compare on-target earnings with on-target earnings, and pay received with pay received.</li>
-      </ul>
-      <a class="readlink" href="guides/saas-sales-compensation-benchmarks.html">Read the full guide &rarr;</a>
-    </article>
-
-    <article class="guide reveal" id="comp-surveys">
-      <div class="tag">Compensation</div>
-      <h2>Sales compensation surveys compared</h2>
-      <p class="ans"><strong>Of the surveys this site has read at source, three publish their sample, period and method on a public page: the federal OEWS survey and The Bridge Group's AE and SDR reports.</strong> The guide maps seven kinds of compensation survey by who answers, what each measures and what each publisher sells, and gives an eight-question test to run on any survey before a figure from it enters an offer.</p>
-      <ul class="keypoints">
-        <li>The federal OEWS May 2025 estimates draw on a sample of about 1.1 million establishments and measure pay received, commissions included.</li>
-        <li>The Bridge Group's 2026 AE report covers 158 B2B companies surveyed in the first and second quarters of 2026 and reports on-target earnings.</li>
-        <li>Ask who answered, how many, when, what the figure measures, which statistic, how the job was matched, who is left out, and what the publisher sells.</li>
-        <li>Compare an offer with each survey only in the same measure, and never average figures with different measures.</li>
-      </ul>
-      <a class="readlink" href="guides/sales-compensation-surveys-compared.html">Read the full guide &rarr;</a>
     </article>
 
   </div>
@@ -1285,7 +1345,7 @@
     "url": "https://revenuebench.io"
   },
   "datePublished": "2026-06-14",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "mainEntity": {
     "@type": "ItemList",
     "numberOfItems": 49,
@@ -1419,128 +1479,128 @@
       {
         "@type": "ListItem",
         "position": 22,
-        "name": "CRO, VP of Sales, or fractional: choosing the sales leadership model",
-        "url": "https://revenuebench.io/guides/choosing-a-sales-leadership-model"
-      },
-      {
-        "@type": "ListItem",
-        "position": 23,
-        "name": "How to hire a VP of Sales or sales manager",
-        "url": "https://revenuebench.io/guides/how-to-hire-a-vp-of-sales"
-      },
-      {
-        "@type": "ListItem",
-        "position": 24,
-        "name": "Should you promote your best rep into sales management?",
-        "url": "https://revenuebench.io/guides/should-you-promote-your-best-rep"
-      },
-      {
-        "@type": "ListItem",
-        "position": 25,
-        "name": "How to replace a VP of Sales confidentially",
-        "url": "https://revenuebench.io/guides/confidential-vp-of-sales-replacement"
-      },
-      {
-        "@type": "ListItem",
-        "position": 26,
         "name": "The sales leader you inherited: keep, coach, or replace",
         "url": "https://revenuebench.io/guides/inherited-sales-leader-keep-coach-replace"
       },
       {
         "@type": "ListItem",
-        "position": 27,
+        "position": 23,
         "name": "Your VP of Sales resigned: should you counteroffer?",
         "url": "https://revenuebench.io/guides/vp-of-sales-resigned-counteroffer"
       },
       {
         "@type": "ListItem",
+        "position": 24,
+        "name": "CRO, VP of Sales, or fractional: choosing the sales leadership model",
+        "url": "https://revenuebench.io/guides/choosing-a-sales-leadership-model"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "name": "When fractional sales leadership is the wrong call",
+        "url": "https://revenuebench.io/guides/fractional-sales-leadership-wrong-call"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "name": "How to hire a VP of Sales or sales manager",
+        "url": "https://revenuebench.io/guides/how-to-hire-a-vp-of-sales"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "name": "Should you promote your best rep into sales management?",
+        "url": "https://revenuebench.io/guides/should-you-promote-your-best-rep"
+      },
+      {
+        "@type": "ListItem",
         "position": 28,
+        "name": "How to replace a VP of Sales confidentially",
+        "url": "https://revenuebench.io/guides/confidential-vp-of-sales-replacement"
+      },
+      {
+        "@type": "ListItem",
+        "position": 29,
         "name": "The 30-60-90 day plan for a new sales leader, as a scorecard",
         "url": "https://revenuebench.io/guides/sales-leader-30-60-90-scorecard"
       },
       {
         "@type": "ListItem",
-        "position": 29,
+        "position": 30,
         "name": "The founder's first sales hires: #1 through #3",
         "url": "https://revenuebench.io/guides/founders-first-sales-hires"
       },
       {
         "@type": "ListItem",
-        "position": 30,
+        "position": 31,
         "name": "Hiring RevOps and sales enablement: scope and sequence",
         "url": "https://revenuebench.io/guides/hiring-revenue-operations-and-enablement"
       },
       {
         "@type": "ListItem",
-        "position": 31,
+        "position": 32,
         "name": "Building a sales talent bench",
         "url": "https://revenuebench.io/guides/building-a-sales-talent-bench"
       },
       {
         "@type": "ListItem",
-        "position": 32,
+        "position": 33,
         "name": "Sales compensation benchmarks for 2026",
         "url": "https://revenuebench.io/guides/sales-compensation-benchmarks-2026"
       },
       {
         "@type": "ListItem",
-        "position": 33,
+        "position": 34,
         "name": "SaaS sales compensation benchmarks",
         "url": "https://revenuebench.io/guides/saas-sales-compensation-benchmarks"
       },
       {
         "@type": "ListItem",
-        "position": 34,
+        "position": 35,
         "name": "Sales compensation surveys compared",
         "url": "https://revenuebench.io/guides/sales-compensation-surveys-compared"
       },
       {
         "@type": "ListItem",
-        "position": 35,
+        "position": 36,
         "name": "The private equity operating partner's sales-hiring playbook",
         "url": "https://revenuebench.io/guides/private-equity-sales-hiring-playbook"
       },
       {
         "@type": "ListItem",
-        "position": 36,
+        "position": 37,
         "name": "Sales team due diligence for private equity buyers",
         "url": "https://revenuebench.io/guides/sales-team-due-diligence"
       },
       {
         "@type": "ListItem",
-        "position": 37,
+        "position": 38,
         "name": "The first 100 days: rebuilding a portfolio company's sales team",
         "url": "https://revenuebench.io/guides/first-100-days-portfolio-sales-team"
       },
       {
         "@type": "ListItem",
-        "position": 38,
+        "position": 39,
         "name": "Integrating two sales teams after an add-on acquisition",
         "url": "https://revenuebench.io/guides/sales-team-integration-after-add-on-acquisition"
       },
       {
         "@type": "ListItem",
-        "position": 39,
+        "position": 40,
         "name": "RevOps hire or sales leader: which a portfolio company should hire first",
         "url": "https://revenuebench.io/guides/revops-hire-or-sales-leader-portfolio-company"
       },
       {
         "@type": "ListItem",
-        "position": 40,
+        "position": 41,
         "name": "Improving sales forecasting at a PE-backed company: who fixes which part",
         "url": "https://revenuebench.io/guides/improving-sales-forecasting-pe-backed-company"
       },
       {
         "@type": "ListItem",
-        "position": 41,
+        "position": 42,
         "name": "What a revenue operating partner does when a company has no senior revenue leader",
         "url": "https://revenuebench.io/guides/revenue-operating-partner-without-sales-leader"
-      },
-      {
-        "@type": "ListItem",
-        "position": 42,
-        "name": "Interim sales leadership at a PE-backed company: when to bring one in and what to write down",
-        "url": "https://revenuebench.io/guides/interim-sales-leader-pe-backed-company"
       },
       {
         "@type": "ListItem",
@@ -1551,38 +1611,38 @@
       {
         "@type": "ListItem",
         "position": 44,
+        "name": "Interim sales leadership at a PE-backed company: when to bring one in and what to write down",
+        "url": "https://revenuebench.io/guides/interim-sales-leader-pe-backed-company"
+      },
+      {
+        "@type": "ListItem",
+        "position": 45,
         "name": "Sales-leader compensation in a PE-backed company",
         "url": "https://revenuebench.io/guides/pe-sales-leader-compensation"
       },
       {
         "@type": "ListItem",
-        "position": 45,
+        "position": 46,
         "name": "The sales-hiring mistakes PE deal teams repeat",
         "url": "https://revenuebench.io/guides/pe-sales-hiring-mistakes"
       },
       {
         "@type": "ListItem",
-        "position": 46,
+        "position": 47,
         "name": "How to assess the sales team you already have",
         "url": "https://revenuebench.io/guides/how-to-assess-an-existing-sales-team"
       },
       {
         "@type": "ListItem",
-        "position": 47,
+        "position": 48,
         "name": "What to do when a new sales hire is not working out",
         "url": "https://revenuebench.io/guides/sales-hire-not-working-out"
       },
       {
         "@type": "ListItem",
-        "position": 48,
+        "position": 49,
         "name": "The 90-day sales onboarding plan: ramp a new hire to quota",
         "url": "https://revenuebench.io/guides/90-day-sales-onboarding-plan"
-      },
-      {
-        "@type": "ListItem",
-        "position": 49,
-        "name": "When fractional sales leadership is the wrong call",
-        "url": "https://revenuebench.io/guides/fractional-sales-leadership-wrong-call"
       }
     ]
   }
