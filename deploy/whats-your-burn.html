@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQ9Z9HNDWV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MQ9Z9HNDWV');
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<title>What's Your Burn? The Sales Mis-Hire Calculator | Revenue Bench</title>
+<meta name="description" content="Put a figure on what sales mis-hires cost you in the last twelve months: pay, recruiting, missed quota, and empty territory. Six inputs, your own number, and the gap a better hiring process closes." />
+<link rel="canonical" href="https://revenuebench.io/whats-your-burn" />
+<meta property="og:title" content="What's your recruitment burn?" />
+<meta property="og:description" content="Sales hires that don't work out burn cash on the way in and revenue on the way out. Six inputs from your last twelve months put a figure on yours." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://revenuebench.io/og/whats-your-burn.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What's your recruitment burn? | Revenue Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://revenuebench.io/og/whats-your-burn.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="assets/site.css" rel="stylesheet" />
+<style>
+  /* Hero */
+  .burn-hero{padding:150px 0 72px;}
+  .burn-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  .burn-hero h1{color:#fff;font-size:clamp(40px,5.4vw,68px);}
+  .burn-hero .lead{color:rgba(255,255,255,.72);margin:22px 0 30px;max-width:520px;}
+  .burn-hero .eyebrow{color:var(--bench);}
+  .burn-fig{display:flex;justify-content:center;}
+  .burn-fig svg{width:min(320px,70vw);height:auto;}
+  .flame-in{transform-origin:170px 150px;animation:flick 1.6s ease-in-out infinite;}
+  .flame-mid{transform-origin:170px 160px;animation:flick 2.2s ease-in-out infinite reverse;}
+  @keyframes flick{0%,100%{transform:scaleY(1) scaleX(1);}50%{transform:scaleY(1.07) scaleX(.97);}}
+  @media (prefers-reduced-motion:reduce){.flame-in,.flame-mid{animation:none;}}
+  .burn-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-dark);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.04);margin-top:8px;}
+  .burn-strip .o{padding:22px 24px;border-right:1px solid var(--line-dark);}
+  .burn-strip .o:last-child{border-right:0;}
+  .burn-strip .n{font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:#fff;line-height:1;}
+  .burn-strip .o:first-child .n{color:var(--sell);}
+  .burn-strip .o:last-child .n{color:var(--bench);}
+  .burn-strip .l{font-size:13px;color:rgba(255,255,255,.66);margin-top:9px;line-height:1.45;}
+  @media (max-width:860px){
+    .burn-hero-grid{grid-template-columns:1fr;}
+    .burn-fig{order:-1;}
+    .burn-fig svg{width:min(220px,56vw);}
+    .burn-strip{grid-template-columns:1fr;}
+    .burn-strip .o{border-right:0;border-bottom:1px solid var(--line-dark);}
+    .burn-strip .o:last-child{border-bottom:0;}
+  }
+
+  /* Calculator */
+  .burn-calc{max-width:860px;margin:0 auto;}
+  .burn-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:34px 34px;}
+  .burn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;}
+  .burn-field{display:flex;flex-direction:column;min-width:0;}
+  .burn-label{display:flex;align-items:flex-end;min-height:40px;margin-bottom:8px;color:var(--navy);font-size:14px;font-weight:600;line-height:1.45;}
+  .burn-input{box-sizing:border-box;display:block;width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--navy);font:400 16px/1.5 'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;outline:none;transition:border .15s ease, box-shadow .15s ease;}
+  .burn-input:focus{border-color:var(--lead);box-shadow:0 0 0 3px rgba(123,108,240,.18);}
+  .burn-input[aria-invalid="true"]{border:2px solid var(--sell-ink);}
+  .burn-hint{display:block;margin-top:7px;color:var(--ink-soft);font-size:12.5px;line-height:1.55;}
+  .burn-assume{margin:24px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--cream);}
+  .burn-assume summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .burn-assume summary::-webkit-details-marker{display:none;}
+  .burn-assume summary::after{content:"+";font-family:var(--f-display);font-size:19px;color:var(--ink-soft);}
+  .burn-assume[open] summary::after{content:"\2212";}
+  .burn-assume-body{padding:4px 18px 20px;}
+  .burn-assume-note{margin:0 0 16px;color:var(--ink-mid);font-size:13.5px;line-height:1.65;}
+  .burn-actions{margin-top:26px;}
+  .burn-btn{width:100%;justify-content:center;}
+  .burn-privacy{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink-soft);}
+
+  /* Gate */
+  .burn-gate{margin-top:26px;}
+  .burn-gate .form{border:1px solid var(--line);}
+  .burn-gate h3{font-size:24px;margin:0 0 8px;}
+  .burn-gate .gate-sub{font-size:14.5px;color:var(--ink-mid);line-height:1.65;margin:0 0 20px;}
+
+  /* Results */
+  .burn-results{margin-top:26px;}
+  .burn-block{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;}
+  .burn-block-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:18px 22px 12px;}
+  .burn-block-h h3{font-size:18px;margin:0;}
+  .burn-block-h .sub{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;}
+  .burn-rows{padding:0 22px 8px;}
+  .burn-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:10px;padding:11px 0;border-top:1px solid var(--line-soft);}
+  .burn-row .t{font-size:14px;color:var(--ink-mid);line-height:1.55;}
+  .burn-row .v{font-size:15px;font-weight:600;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+  .burn-subtotal{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:10px;padding:13px 22px;background:var(--parchment);}
+  .burn-subtotal .t{font-size:14px;font-weight:600;color:var(--navy);}
+  .burn-subtotal .v{font-size:16px;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+  .burn-total{background:var(--navy);color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:16px;}
+  .burn-total .tl{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.66);}
+  .burn-total .tn{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7vw,64px);letter-spacing:-.04em;line-height:1.05;color:var(--sell);margin-top:10px;font-variant-numeric:tabular-nums;}
+  .burn-total .tc{font-size:14px;color:rgba(255,255,255,.72);margin-top:12px;line-height:1.6;}
+  .burn-gap{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--bench);border-radius:16px;padding:24px 24px;margin-bottom:16px;}
+  .burn-gap .gl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bench-ink);}
+  .burn-gap .gn{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;color:var(--navy);margin-top:8px;font-variant-numeric:tabular-nums;}
+  .burn-gap p{font-size:14.5px;color:var(--ink-mid);line-height:1.7;margin:10px 0 0;}
+  .burn-method{font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:14px 2px 0;}
+  .burn-sent{font-size:13.5px;color:var(--gtm-ink);font-weight:600;margin:0 2px 14px;}
+  .burn-sent:empty{display:none;}
+  .burn-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;}
+
+  /* How the math works */
+  .burn-how{max-width:860px;margin:0 auto;}
+  .burn-how .card{margin-bottom:14px;}
+  .burn-how .card h3{font-size:17px;margin-bottom:8px;}
+  .burn-how .card p{margin:0;}
+
+  @media (max-width:760px){
+    .burn-card{padding:24px 18px;}
+    .burn-grid{grid-template-columns:minmax(0,1fr);}
+    .burn-label{min-height:0;}
+    .burn-row{grid-template-columns:minmax(0,1fr);gap:2px;}
+    .burn-row .v,.burn-subtotal .v{text-align:left;}
+    .burn-subtotal{grid-template-columns:minmax(0,1fr);gap:2px;padding:13px 18px;}
+    .burn-rows{padding:0 18px 8px;}
+    .burn-block-h{padding:16px 18px 10px;flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body class="dark-top">
+
+<header class="site-nav" id="nav">
+  <a href="index.html" class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></a>
+  <nav class="nav-links">
+    <a href="for-employers.html">For Employers</a>
+    <a href="for-candidates.html">For Candidates</a>
+    <a href="private-equity.html">Private Equity</a>
+    <a href="guides.html">Insights</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="btn btn-navy nav-cta">Find your next hire</a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu" id="burger">&#9776;</button>
+</header>
+
+<!-- HERO -->
+<section class="burn-hero bg-navy">
+  <div class="container">
+    <div class="burn-hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">The sales mis-hire calculator</div>
+        <h1>What's your recruitment burn?</h1>
+        <p class="lead">Every sales hire that doesn't work out burns cash on the way in and revenue on the way out. Most leaders have never put a figure on it. Six numbers from your last twelve months, and this calculator puts a figure on yours.</p>
+        <a class="btn btn-gold" href="#calculator">Run my numbers <span class="arrow">&rarr;</span></a>
+      </div>
+      <div class="burn-fig reveal" aria-hidden="true">
+        <svg viewBox="0 0 340 300" role="img" aria-label="A stack of banknotes on fire">
+          <!-- flames -->
+          <g transform="translate(0,34)">
+          <g class="flame-mid">
+            <path d="M170 30 C150 70 118 86 118 128 C118 160 142 180 170 180 C198 180 222 160 222 128 C222 86 190 70 170 30 Z" fill="#F2664B" opacity=".92"/>
+            <path d="M118 96 C104 116 96 128 96 146 C96 166 110 180 128 180 C120 162 118 140 126 118 Z" fill="#F2664B" opacity=".65"/>
+            <path d="M222 96 C236 116 244 128 244 146 C244 166 230 180 212 180 C220 162 222 140 214 118 Z" fill="#F2664B" opacity=".65"/>
+          </g>
+          <g class="flame-in">
+            <path d="M170 74 C158 100 140 112 140 138 C140 158 154 172 170 172 C186 172 200 158 200 138 C200 112 182 100 170 74 Z" fill="#E2AA3C"/>
+            <path d="M170 112 C164 126 156 132 156 146 C156 158 162 166 170 166 C178 166 184 158 184 146 C184 132 176 126 170 112 Z" fill="#EDC36A"/>
+          </g>
+          </g>
+          <!-- banknotes -->
+          <g>
+            <rect x="60" y="214" width="220" height="40" rx="7" transform="rotate(-4 170 234)" fill="#1F3654" stroke="#E9EDF3" stroke-opacity=".5" stroke-width="2"/>
+            <rect x="52" y="240" width="236" height="40" rx="7" transform="rotate(2 170 260)" fill="#132741" stroke="#E9EDF3" stroke-opacity=".5" stroke-width="2"/>
+            <ellipse cx="170" cy="232" rx="22" ry="13" transform="rotate(-4 170 234)" fill="none" stroke="#E2AA3C" stroke-width="2.5"/>
+            <ellipse cx="170" cy="261" rx="22" ry="13" transform="rotate(2 170 260)" fill="none" stroke="#E2AA3C" stroke-width="2.5"/>
+            <rect x="158" y="190" width="156" height="38" rx="7" transform="rotate(-8 236 209)" fill="#1F3654" stroke="#E9EDF3" stroke-opacity=".4" stroke-width="2"/>
+            <ellipse cx="236" cy="209" rx="20" ry="12" transform="rotate(-8 236 209)" fill="none" stroke="#E2AA3C" stroke-width="2.5"/>
+          </g>
+          <!-- embers -->
+          <circle cx="112" cy="70" r="3" fill="#E2AA3C" opacity=".8"/>
+          <circle cx="236" cy="56" r="2.5" fill="#F2664B" opacity=".8"/>
+          <circle cx="206" cy="36" r="2" fill="#EDC36A" opacity=".9"/>
+        </svg>
+      </div>
+    </div>
+    <div class="burn-strip reveal">
+      <div class="o"><div class="n">33%</div><div class="l">of sales hires made the usual way fail in their first year.</div></div>
+      <div class="o"><div class="n">9%</div><div class="l">fail when the candidate is assessed before the offer.</div></div>
+      <div class="o"><div class="n">&lt;5%</div><div class="l">fail when the hire is assessed, trained, and coached for the first 90 days.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section" id="calculator">
+  <div class="container">
+    <div class="burn-calc">
+      <div class="reveal">
+        <div class="eyebrow">Six inputs</div>
+        <div class="rule"></div>
+        <h2>Put your own number on it</h2>
+        <p class="lead" style="margin:16px 0 28px;">Enter what the last twelve months looked like. Estimates are fine. Shorthand works in the dollar fields: 90k, 1.2m.</p>
+      </div>
+
+      <div class="burn-card reveal">
+        <div class="burn-grid">
+          <div class="burn-field">
+            <label class="burn-label" for="bHires">Sales hires in the last 12 months</label>
+            <input class="burn-input" id="bHires" inputmode="numeric" autocomplete="off" placeholder="6">
+            <span class="burn-hint">Sellers, sales engineers, and sales leaders you brought on.</span>
+          </div>
+          <div class="burn-field">
+            <label class="burn-label" for="bMiss">How many didn't work out</label>
+            <input class="burn-input" id="bMiss" inputmode="numeric" autocomplete="off" placeholder="2">
+            <span class="burn-hint" id="bMissHint">Left, were let go, or should have been.</span>
+          </div>
+          <div class="burn-field">
+            <label class="burn-label" for="bBase">Average base salary</label>
+            <input class="burn-input" id="bBase" inputmode="decimal" autocomplete="off" placeholder="$90,000">
+            <span class="burn-hint">Base only. Benefits are covered in the assumptions.</span>
+          </div>
+          <div class="burn-field">
+            <label class="burn-label" for="bQuota">Average annual quota per seat</label>
+            <input class="burn-input" id="bQuota" inputmode="decimal" autocomplete="off" placeholder="$750,000">
+            <span class="burn-hint">What the seat is expected to produce in a year.</span>
+          </div>
+          <div class="burn-field">
+            <label class="burn-label" for="bHeld">Months a mis-hire stayed</label>
+            <input class="burn-input" id="bHeld" inputmode="decimal" autocomplete="off" value="8">
+            <span class="burn-hint">Most teams hold on longer than they planned to.</span>
+          </div>
+          <div class="burn-field">
+            <label class="burn-label" for="bFill">Months to refill the seat</label>
+            <input class="burn-input" id="bFill" inputmode="decimal" autocomplete="off" value="3">
+            <span class="burn-hint">From the decision to a new hire's first day.</span>
+          </div>
+        </div>
+
+        <details class="burn-assume">
+          <summary>The assumptions behind the math</summary>
+          <div class="burn-assume-body">
+            <p class="burn-assume-note">These are our working assumptions. Adjust any of them to your reality, and the result updates when you calculate.</p>
+            <div class="burn-grid">
+              <div class="burn-field">
+                <label class="burn-label" for="bLoad">Benefits and employer costs, as a share of base</label>
+                <input class="burn-input" id="bLoad" inputmode="decimal" autocomplete="off" value="25%">
+                <span class="burn-hint">Everything above base: payroll taxes, benefits, and the tools they used.</span>
+              </div>
+              <div class="burn-field">
+                <label class="burn-label" for="bDeliver">Share of quota a mis-hire delivered while they held the role</label>
+                <input class="burn-input" id="bDeliver" inputmode="decimal" autocomplete="off" value="20%">
+                <span class="burn-hint">They produced something. Rarely much.</span>
+              </div>
+              <div class="burn-field">
+                <label class="burn-label" for="bRecruit">Cost to recruit and onboard one hire</label>
+                <input class="burn-input" id="bRecruit" inputmode="decimal" autocomplete="off" placeholder="25% of base">
+                <span class="burn-hint">Sourcing, interviews, ramp time, training, and the leads they worked. Blank uses 25% of base.</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="burn-actions">
+          <button type="button" class="btn btn-navy burn-btn" id="bCalc">Calculate my burn <span class="arrow">&rarr;</span></button>
+          <p class="burn-privacy">Your figures stay in your browser until you choose to send yourself a copy.</p>
+        </div>
+      </div>
+
+      <!-- GATE -->
+      <div class="burn-gate reveal" id="bGate" hidden>
+        <form class="form" id="bGateForm" novalidate>
+          <h3>Your number is ready.</h3>
+          <p class="gate-sub">Tell us where to send your copy. The full breakdown opens right here, and the same figures land in your inbox.</p>
+          <div class="field"><label for="gName">Name</label><input id="gName" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+          <div class="field"><label for="gCompany">Company</label><input id="gCompany" name="company" type="text" autocomplete="organization" placeholder="Company"></div>
+          <div class="field"><label for="gEmail">Work email</label><input id="gEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <input type="text" name="company_website" id="gHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+          <button type="submit" class="btn btn-gold burn-btn" id="gSubmit">Show me my burn <span class="arrow">&rarr;</span></button>
+          <div class="form-note">We send your copy, and a founder may follow up personally. Nothing automated.</div>
+        </form>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="burn-results" id="bResults" hidden>
+        <p class="burn-sent" id="bSent"></p>
+
+        <div class="burn-total">
+          <span class="tl">Your twelve-month burn</span>
+          <div class="tn" id="rTotal">$0</div>
+          <p class="tc" id="rTotalNote"></p>
+        </div>
+
+        <div class="burn-block">
+          <div class="burn-block-h"><h3>Cash out the door</h3><span class="sub">Cost</span></div>
+          <div class="burn-rows">
+            <div class="burn-row"><span class="t">Pay and benefits to hires who didn't work out</span><span class="v" id="rComp">$0</span></div>
+            <div class="burn-row"><span class="t">Recruiting and onboarding spent on them</span><span class="v" id="rRecruit">$0</span></div>
+          </div>
+          <div class="burn-subtotal"><span class="t">Cash subtotal</span><span class="v" id="rCash">$0</span></div>
+        </div>
+
+        <div class="burn-block">
+          <div class="burn-block-h"><h3>Revenue that never arrived</h3><span class="sub">Quota</span></div>
+          <div class="burn-rows">
+            <div class="burn-row"><span class="t">Quota the seat missed while they held it</span><span class="v" id="rShort">$0</span></div>
+            <div class="burn-row"><span class="t">Coverage lost while the seat sat empty</span><span class="v" id="rEmpty">$0</span></div>
+          </div>
+          <div class="burn-subtotal"><span class="t">Revenue subtotal</span><span class="v" id="rRev">$0</span></div>
+        </div>
+
+        <div class="burn-gap">
+          <span class="gl">The gap</span>
+          <div class="gn" id="rGap">$0</div>
+          <p id="rGapNote"></p>
+        </div>
+
+        <div class="burn-cta-row">
+          <a class="btn btn-navy" href="contact.html">Talk it through with a founder <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="how-it-works.html">See how we close the gap</a>
+        </div>
+
+        <p class="burn-method">The cash lines are cost. The quota lines are expected revenue that the plan counted on. We show them together because both land on the same growth plan. The arithmetic is ours, it runs on your inputs and the assumptions above, and every assumption is adjustable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THE MATH WORKS -->
+<section class="section tight bg-parchment">
+  <div class="container">
+    <div class="burn-how">
+      <div class="reveal">
+        <div class="eyebrow">How the math works</div>
+        <div class="rule"></div>
+        <h2 style="margin-bottom:24px;">Four lines, all from your own inputs</h2>
+      </div>
+      <div class="card reveal"><h3>Pay and benefits</h3><p>Average base, plus the employer-cost share, for the months each mis-hire stayed.</p></div>
+      <div class="card reveal"><h3>Recruiting and onboarding</h3><p>What it cost to find and ramp each hire who didn't work out. Blank defaults to 25% of base.</p></div>
+      <div class="card reveal"><h3>Quota the seat missed</h3><p>The seat's pro-rated quota for the months they held it, less the share they delivered.</p></div>
+      <div class="card reveal"><h3>The empty seat</h3><p>The seat's pro-rated quota for the months it sat uncovered while you refilled it.</p></div>
+      <p class="reveal" style="font-size:14px;color:var(--ink-soft);margin-top:18px;line-height:1.7;">Sales leaders also use this page live: open it on a call, walk the inputs together, and agree on every assumption before the total appears. The total lands differently when the prospect supplied every figure in it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="container">
+    <div style="max-width:720px;">
+      <div class="eyebrow" style="color:var(--bench);">Close the gap</div>
+      <h2 style="color:#fff;font-size:clamp(32px,4vw,46px);margin-top:14px;">The burn is optional.</h2>
+      <p class="lead" style="color:rgba(255,255,255,.72);margin-top:16px;">Hiring the usual way, 33% of sales hires fail in year one. Assessed before the offer, trained on arrival, and coached through the first 90 days, the failure rate drops under 5%. That is the gap this calculator prices, and closing it is what we do.</p>
+      <div class="burn-cta-row" style="margin-top:26px;">
+        <a class="btn btn-gold" href="contact.html">Find your next hire <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="track-record.html">See the track record</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></div>
+        <p class="note" style="margin-top:10px;max-width:300px;">Specialized recruitment for the revenue engine. Sellers, leaders, enablement, and RevOps.</p>
+      </div>
+      <div class="footer-links">
+        <a href="for-employers.html">For Employers</a>
+        <a href="for-candidates.html">For Candidates</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="private-equity.html">Private Equity</a>
+        <a href="guides.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>A founder-led firm. Sister to Performance Edge, Swanston Growth Advisors, and <a href="https://bestsalesteamtraining.com">Best Sales Team Training</a>.</p>
+      <p>&copy; 2026 Revenue Bench. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"What's Your Burn? The Sales Mis-Hire Calculator","description":"An interactive calculator that puts a figure on what sales mis-hires cost over the last twelve months: pay and benefits, recruiting and training, missed quota, and the empty seat. The figures are Revenue Bench's own working assumptions, every assumption is adjustable, and the inputs stay in the browser until the visitor chooses to send themselves a copy.","url":"https://revenuebench.io/whats-your-burn","publisher":{"@type":"Organization","@id":"https://revenuebench.io/#organization","name":"Revenue Bench","url":"https://revenuebench.io"}}
+</script>
+
+<script>
+  document.getElementById('burger').addEventListener('click',function(){document.getElementById('nav').classList.toggle('open');});
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open');});});
+  if(location.search.indexOf('shot')>-1){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  (function(){
+    var guided=/(^|[?&])guided(=|&|$)/.test(location.search);
+    var state=null;
+
+    function parseMoney(raw){
+      if(raw==null) return NaN;
+      var s=String(raw).trim().toLowerCase().replace(/[$,\s]/g,'');
+      if(!s) return NaN;
+      var mult=1;
+      if(/mm?$/.test(s)){mult=1000000;s=s.replace(/mm?$/,'');}
+      else if(/k$/.test(s)){mult=1000;s=s.replace(/k$/,'');}
+      var n=parseFloat(s);
+      return isFinite(n)?n*mult:NaN;
+    }
+    function parsePct(raw,fallback){
+      var s=String(raw==null?'':raw).trim().replace(/[%\s]/g,'');
+      if(!s) return fallback;
+      var n=parseFloat(s);
+      if(!isFinite(n)||n<0) return fallback;
+      if(n>100) n=100;
+      return n/100;
+    }
+    function money(n){
+      n=Math.round(n);
+      return '$'+n.toLocaleString('en-US');
+    }
+    function val(id){return document.getElementById(id).value;}
+    function mark(id,bad){document.getElementById(id).setAttribute('aria-invalid',bad?'true':'false');}
+
+    function compute(){
+      var hires=Math.round(parseMoney(val('bHires')));
+      var miss=Math.round(parseMoney(val('bMiss')));
+      var base=parseMoney(val('bBase'));
+      var quota=parseMoney(val('bQuota'));
+      var held=parseMoney(val('bHeld'));
+      var fill=parseMoney(val('bFill'));
+      var ok=true;
+      if(!isFinite(hires)||hires<1){mark('bHires',true);ok=false;}else{mark('bHires',false);}
+      if(!isFinite(miss)||miss<0){mark('bMiss',true);ok=false;}else{mark('bMiss',false);}
+      if(!isFinite(base)||base<=0){mark('bBase',true);ok=false;}else{mark('bBase',false);}
+      if(!isFinite(quota)||quota<0){mark('bQuota',true);ok=false;}else{mark('bQuota',false);}
+      if(!isFinite(held)||held<0){held=8;}
+      if(!isFinite(fill)||fill<0){fill=3;}
+      if(held>24)held=24;
+      if(fill>24)fill=24;
+      if(!ok) return null;
+      var missHint=document.getElementById('bMissHint');
+      if(miss>hires){miss=hires;missHint.textContent='Capped at your hire count.';}
+      var load=parsePct(val('bLoad'),0.25);
+      var deliver=parsePct(val('bDeliver'),0.20);
+      var recruit=parseMoney(val('bRecruit'));
+      if(!isFinite(recruit)||recruit<0){recruit=base*0.25;}
+      var comp=base*(1+load)*(held/12)*miss;
+      var rec=recruit*miss;
+      var shortRev=quota*(held/12)*(1-deliver)*miss;
+      var empty=quota*(fill/12)*miss;
+      var cash=comp+rec;
+      var rev=shortRev+empty;
+      var total=cash+rev;
+      var perMiss=miss>0?total/miss:(base*(1+load)*(held/12))+recruit+(quota*(held/12)*(1-deliver))+(quota*(fill/12));
+      var missAt5=hires*0.05;
+      var burnAt5=perMiss*missAt5;
+      var gap=total-burnAt5;
+      var rate=miss/hires;
+      return {hires:hires,miss:miss,base:base,quota:quota,held:held,fill:fill,load:load,deliver:deliver,recruit:recruit,
+              comp:comp,rec:rec,shortRev:shortRev,empty:empty,cash:cash,rev:rev,total:total,
+              perMiss:perMiss,burnAt5:burnAt5,gap:gap,rate:rate};
+    }
+
+    function render(s){
+      document.getElementById('rComp').textContent=money(s.comp);
+      document.getElementById('rRecruit').textContent=money(s.rec);
+      document.getElementById('rCash').textContent=money(s.cash);
+      document.getElementById('rShort').textContent=money(s.shortRev);
+      document.getElementById('rEmpty').textContent=money(s.empty);
+      document.getElementById('rRev').textContent=money(s.rev);
+      document.getElementById('rTotal').textContent=money(s.total);
+      var note=document.getElementById('rTotalNote');
+      var gapEl=document.getElementById('rGap');
+      var gapNote=document.getElementById('rGapNote');
+      if(s.miss===0){
+        var hypo=s.perMiss*(s.hires*0.33);
+        note.textContent='A clean year. Every hire worked out.';
+        gapEl.textContent=money(hypo);
+        gapNote.textContent='A year like yours at the 33% average would have burned about '+money(hypo)+'. You beat the average. The work is keeping it that way as you scale.';
+      } else {
+        note.textContent='Across '+s.miss+(s.miss===1?' hire':' hires')+' that didn’t work out, out of '+s.hires+' made. That is a failure rate of '+Math.round(s.rate*100)+'% against the 33% average.';
+        if(s.gap>0){
+          gapEl.textContent=money(s.gap);
+          gapNote.textContent='Hiring at a mis-hire rate under 5%, the same twelve months would have burned about '+money(s.burnAt5)+'. The difference is what a better hiring process was worth to you this year.';
+        } else {
+          gapEl.textContent='Under 5%';
+          gapNote.textContent='Your mis-hire rate already sits under our 5% line. The question becomes whether it holds as you add seats.';
+        }
+      }
+    }
+
+    function summaryText(s,d){
+      var L=[];
+      L.push('What’s your burn, submission');
+      L.push('Name: '+d.name);
+      if(d.company)L.push('Company: '+d.company);
+      L.push('Email: '+d.email);
+      L.push('');
+      L.push('Hires last 12 months: '+s.hires);
+      L.push('Did not work out: '+s.miss);
+      L.push('Average base: '+money(s.base));
+      L.push('Average quota: '+money(s.quota));
+      L.push('Months a mis-hire stayed: '+s.held);
+      L.push('Months to refill: '+s.fill);
+      L.push('Assumptions: load '+Math.round(s.load*100)+'%, delivered '+Math.round(s.deliver*100)+'% of quota, recruiting cost '+money(s.recruit)+' per hire');
+      L.push('');
+      L.push('Cash out the door: '+money(s.cash));
+      L.push('Revenue that never arrived: '+money(s.rev));
+      L.push('Total twelve-month burn: '+money(s.total));
+      L.push('Burn at a rate under 5%: '+money(s.burnAt5));
+      L.push('The gap: '+money(Math.max(0,s.gap)));
+      return L.join('\n');
+    }
+
+    function show(id,on){document.getElementById(id).hidden=!on;}
+
+    document.getElementById('bCalc').addEventListener('click',function(){
+      var s=compute();
+      if(!s){return;}
+      state=s;
+      if(typeof gtag==='function'){gtag('event','rb_burn',{action:'calculate'});}
+      if(guided){
+        render(s);
+        show('bGate',false);show('bResults',true);
+        if(typeof gtag==='function'){gtag('event','rb_burn',{action:'guided_view'});}
+      } else {
+        show('bResults',false);show('bGate',true);
+      }
+      var target=guided?document.getElementById('bResults'):document.getElementById('bGate');
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+
+    document.getElementById('bGateForm').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(!state){return;}
+      var name=document.getElementById('gName').value.trim();
+      var email=document.getElementById('gEmail').value.trim();
+      var company=document.getElementById('gCompany').value.trim();
+      if(!name||!email||email.indexOf('@')<1){return;}
+      var btn=document.getElementById('gSubmit');
+      btn.disabled=true;btn.innerHTML='One second&hellip;';
+      var d={name:name,company:company,email:email};
+      var payload={
+        name:name,company:company,email:email,
+        company_website:document.getElementById('gHoney').value||'',
+        source_page:location.pathname,
+        summary:summaryText(state,d),
+        inputs:{hires:state.hires,miss:state.miss,base:state.base,quota:state.quota,held:state.held,fill:state.fill,load:state.load,deliver:state.deliver,recruit:state.recruit}
+      };
+      function reveal(sentOK){
+        render(state);
+        document.getElementById('bSent').textContent=sentOK?'Your copy is on its way to '+email+'.':'The breakdown is below. The emailed copy could not be sent just now.';
+        show('bGate',false);show('bResults',true);
+        document.getElementById('bResults').scrollIntoView({behavior:'smooth',block:'start'});
+      }
+      fetch('/api/submit-burn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+        .then(function(res){if(!res.ok){throw new Error('status '+res.status);}return res.json();})
+        .then(function(out){
+          if(typeof gtag==='function'){gtag('event','generate_lead',{form_location:'whats-your-burn'});}
+          reveal(out&&out.copied!==false);
+        })
+        .catch(function(){reveal(false);})
+        .finally(function(){btn.disabled=false;btn.innerHTML='Show me my burn <span class="arrow">&rarr;</span>';});
+    });
+  })();
+</script>
+<script defer src="assets/motion.js"></script>
+<script defer src="assets/cursor.js"></script>
+</body>
+</html>

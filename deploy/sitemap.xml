@@ -19,6 +19,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://revenuebench.io/whats-your-burn</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://revenuebench.io/how-it-works</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
