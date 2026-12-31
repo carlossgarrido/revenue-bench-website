@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQ9Z9HNDWV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MQ9Z9HNDWV');
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<title>Revenue Operations for PE-Backed Companies: The First Year | Revenue Bench</title>
+<meta name="description" content="What revenue operations covers in its first year at a private equity portfolio company: the work each quarter, who decides and what the CEO can check." />
+<link rel="canonical" href="https://revenuebench.io/guides/revenue-operations-pe-backed-company" />
+<meta property="og:title" content="Revenue Operations for PE-Backed Companies: The First Year" />
+<meta property="og:description" content="What revenue operations covers in its first year at a private equity portfolio company: the work each quarter, who decides and what the CEO can check." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://revenuebench.io/guides/revenue-operations-pe-backed-company" />
+<meta property="og:image" content="https://revenuebench.io/og/revenue-operations-pe-backed-company.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Revenue Operations for PE-Backed Companies: The First Year | Revenue Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://revenuebench.io/og/revenue-operations-pe-backed-company.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="../assets/site.css" rel="stylesheet" />
+<link href="../assets/article.css" rel="stylesheet" />
+<style>
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:min(1140px,calc(100vw - 40px));margin:10px 0 8px;margin-left:50%;transform:translateX(-50%);padding-bottom:4px;}
+  .decision-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;line-height:1.55;}
+  .decision-table th,.decision-table td{text-align:left;vertical-align:top;padding:16px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);white-space:normal;}
+  .decision-table th:last-child,.decision-table td:last-child{border-right:0;}
+  .decision-table tbody tr:last-child td{border-bottom:0;}
+  .decision-table thead th{background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;line-height:1.4;}
+  .decision-table td{color:var(--ink-mid);}
+  .decision-table td:first-child{font-weight:600;color:var(--navy);}
+  #year-table{min-width:1120px;}
+  #ownership-table{min-width:1080px;}
+  #year-table td:nth-child(1){width:14%;}
+  #year-table td:nth-child(2){width:24%;}
+  #year-table td:nth-child(3){width:21%;}
+  #year-table td:nth-child(4){width:23%;}
+  #year-table td:nth-child(5){width:18%;}
+  #ownership-table td:nth-child(1){width:16%;}
+  #ownership-table td:nth-child(2){width:28%;}
+  #ownership-table td:nth-child(3){width:31%;}
+  #ownership-table td:nth-child(4){width:25%;}
+  .artifact-label{margin:12px 0 8px;font-size:13.5px;font-weight:600;color:var(--gold-deep);}
+  .table-caption{margin:12px 0 18px;font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
+  .decision-table .mid{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .table-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  .method{background:var(--parchment);border-radius:12px;padding:26px 28px;margin-top:28px;}
+  .method h2{font-size:19px;margin-top:0;margin-bottom:10px;}
+  .method p{font-size:14.5px;line-height:1.7;color:var(--ink-mid);margin-bottom:10px;}
+  .method p:last-child{margin-bottom:0;}
+  .author-box{display:flex;gap:16px;align-items:center;background:var(--parchment);border-radius:12px;padding:18px 20px;margin-top:34px;}
+  .author-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+  .author-box .an{font-weight:600;color:var(--navy);font-size:15.5px;}
+  .author-box .at{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px;}
+  @media screen and (max-width:640px){
+    .table-scroll{width:calc(100vw - 24px);}
+    .author-box{align-items:flex-start;}
+  }
+  @media screen and (max-width:760px){
+    #year-table tr:last-child{border-bottom:0;}
+    #year-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    #year-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    #year-table td:last-child{padding-bottom:0;}
+    #ownership-table tr:last-child{border-bottom:0;}
+    #ownership-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    #ownership-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    #ownership-table td:last-child{padding-bottom:0;}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Revenue operations at a PE-backed company: what the function covers in the first year",
+  "description": "What revenue operations covers in its first year at a private equity portfolio company: the work each quarter, who decides and what the CEO can check.",
+  "author": {
+    "@type": "Person",
+    "name": "Carlos Garrido",
+    "jobTitle": "Co-Founder, Revenue Bench",
+    "description": "An investment banker and growth advisor for more than 30 years. His work has supported $3B+ in client revenue and $6B+ in client exits. Founder of Performance Edge, owner of Sandler Miami, a Vistage Chair."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://revenuebench.io/#organization",
+    "name": "Revenue Bench",
+    "url": "https://revenuebench.io"
+  },
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://revenuebench.io/guides/revenue-operations-pe-backed-company"
+  },
+  "image": "https://revenuebench.io/og/revenue-operations-pe-backed-company.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does revenue operations do at a PE-backed company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Revenue operations (RevOps) runs the data, process and planning behind a company's revenue, from first contact through renewal. At a PE-backed company it also keeps the records used to compare results with the investment plan. The sales leader decides which deals count toward the forecast, and Finance confirms what the company booked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should RevOps deliver in its first year at a portfolio company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By year-end you should have written sales definitions, a dated history of weekly forecasts, a sales plan tied to company records and instructions a colleague can follow. Test the instructions by asking a colleague to run the month-end reporting without help, then compare the totals with the ones the RevOps owner produced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a new RevOps hire do first at a portfolio company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new hire should first confirm that a dated copy of the current reports has been saved, and save one if it has not. Next, check what each sales stage means and match last quarter's closed deals to Finance's records. Then ask the sales leader to approve the evidence a seller must record before a deal moves to the next stage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does RevOps add value to a PE-backed company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RevOps lets the CEO and the board check the assumptions behind a sales plan before they approve the spending. For example, a plan that counts a new seller at full productivity from the first month can be compared with how long recent hires took to get there. RevOps also takes over reporting work the sales leader has been doing. Revenue Bench publishes no figure for the financial effect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should a portfolio company add a second RevOps person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add a second person when the ownership test shows recurring work that nobody has time to do. List each task with how often it falls due and the hours it takes, and use that list to write the role. Revenue Bench is paid when a role is filled, so the advice to wait runs against its interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a PE-backed company use revenue operations consultants or make a permanent hire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a consultant for a defined project with an end date. Someone inside the company has to own the sales definitions and maintain whatever the consultant builds. That owner can be an existing employee with the time and authority, or a new hire. This page leaves open whether a shared or outside arrangement can carry part of the weekly work. Revenue Bench is paid when a role is filled, so its interest points toward a permanent hire."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://revenuebench.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://revenuebench.io/guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "RevOps in the first year",
+      "item": "https://revenuebench.io/guides/revenue-operations-pe-backed-company"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-nav" id="nav">
+  <a href="../index.html" class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></a>
+  <nav class="nav-links">
+    <a href="../for-employers.html">For Employers</a>
+    <a href="../for-candidates.html">For Candidates</a>
+    <a href="../private-equity.html">Private Equity</a>
+    <a href="../guides.html">Insights</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="btn btn-navy nav-cta">Find your next hire</a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu" id="burger">&#9776;</button>
+</header>
+
+<section class="art-hero bg-cream">
+  <div class="container" style="max-width:820px;">
+    <div class="crumb"><a href="../index.html">Home</a> / <a href="../guides.html">Insights</a> / <span>RevOps in the first year</span></div>
+    <div class="eyebrow">Private equity</div>
+    <h1>Revenue operations at a PE-backed company: what the function covers in the first year</h1>
+    <div class="art-meta"><span>By Carlos Garrido, Co-Founder, Revenue Bench</span><span class="dot"></span><span>December 31, 2026</span><span class="dot"></span><span>12 min read</span></div>
+    <p class="deck"><strong>In its first year at a private equity portfolio company, revenue operations (RevOps) should put the sales definitions in writing, run the weekly forecast routine, prepare next year's sales plan and leave instructions a colleague can follow.</strong> The work runs in that order because each step uses the records from the one before.</p>
+  </div>
+</section>
+
+<section class="section bg-cream" style="padding-top:24px;">
+  <div class="container" style="max-width:820px;">
+
+    <div class="prose">
+      <h2 id="answer">The answer first</h2>
+      <p>In year one, revenue operations puts the sales definitions in writing, runs weekly reporting, models next year's sales plan and documents the work so a colleague can take it over. At a PE-backed company it also shows how each measure in the investment plan relates to the company's own sales records.</p><p>RevOps administers the CRM, the reports and the forecast records. The sales leader owns the revenue target, approves the sales definitions, calls the forecast, sets quota and territory policy, and stays responsible for coaching and performance decisions. Finance decides how bookings and revenue are recorded, and it authorizes and pays commissions. The CEO settles disagreements between the sales leader and Finance. Revenue recognition stays with Finance under the company's accounting policy.</p>
+    </div>
+
+    <div class="takeaways">
+      <h2>Takeaways</h2>
+      <ul>
+        <li>The first year starts when one employee takes responsibility for RevOps, with an accountable sales leader already in the role and a settled selling motion.</li>
+        <li>Keep a dated copy of each forecast, so later changes to a deal cannot alter the record of what the sales leader called.</li>
+        <li>Next year's sales plan will rest on one or two quarters of records under the new definitions. Mark every assumption that is still an estimate.</li>
+        <li>Add a second person when you can point to recurring work that nobody has time to do.</li>
+      </ul>
+    </div>
+
+    <div class="toc-inline">
+      <h2 class="toc-title">In this guide</h2>
+      <ol>
+        <li><a href="#answer">The answer first</a></li>
+        <li><a href="#start">When does the first year start?</a></li>
+        <li><a href="#year">What should RevOps cover in each quarter?</a></li>
+        <li><a href="#order">What changes the order?</a></li>
+        <li><a href="#ownership">What does private equity ownership add to the job?</a></li>
+        <li><a href="#test">How do you check that the work has an owner?</a></li>
+        <li><a href="#judge">How do you judge the function after a year?</a></li>
+        <li><a href="#people">Who should do the work?</a></li>
+        <li><a href="#limits">What this page does not decide</a></li>
+        <li><a href="#method">Methodology and sources</a></li>
+        <li><a href="#revenue-bench">Where Revenue Bench sits in this</a></li>
+        <li><a href="#faq">Questions about RevOps at a PE-backed company, answered</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+      <h2 id="start">When does the first year start?</h2>
+      <p>Year one starts when one person inside the company takes responsibility for RevOps. The start date is a new hire's first day, or the day an existing employee is given the job.</p><p>Before that date, an accountable sales leader should be in the role and the selling motion should be settled. A settled motion means the company has decided which customers it sells to and how a sale runs from first contact to signed order, and the sales leader applies the same stage criteria from one forecast to the next. If either is missing, fix that first. <a href="revops-hire-or-sales-leader-portfolio-company.html#order">The order of the RevOps and sales leader hires</a> covers the case where the sales leader role is open.</p>
+
+      <h2 id="year">What should RevOps cover in each quarter?</h2>
+      <p>Each quarter below is three months from the RevOps owner's start date. Forecast checks follow the company's fiscal quarters, so a mid-quarter start moves the first full forecast record to the next fiscal quarter.</p><p>Use the CEO's checks to decide when a quarter's work is finished. Planning for next year can begin while the first full forecast record is still building. An operating partner can ask the CEO for the evidence behind each check at the end of the quarter.</p>
+      <p class="artifact-label">The first-year plan for revenue operations</p>
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="The first-year plan for revenue operations" tabindex="0">
+        <table class="rb-table decision-table" id="year-table">
+          <caption class="vh">The first-year plan for revenue operations at a PE-backed company, giving for each period the work, the decision that stays with the sales leader or CEO, what the CEO can check, and what waits.</caption>
+          <thead>
+            <tr>
+              <th scope="col">When</th>
+              <th scope="col">What RevOps does</th>
+              <th scope="col">What the sales leader or CEO decides</th>
+              <th scope="col">What the CEO can check at the end</th>
+              <th scope="col">What waits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Before the RevOps owner starts</td>
+              <td data-label="What RevOps does">The person who prepares the sales reports today lists every system the commercial team uses and who administers it. They save a dated copy of each current report. They also record the hours the sales leader spends on reporting in a typical week, which becomes the baseline week.</td>
+              <td data-label="What the sales leader or CEO decides">The CEO decides where RevOps reports inside the commercial team and confirms which revenue measures the investment plan uses. The sales leader and Finance agree who approves each definition.</td>
+              <td data-label="What the CEO can check at the end">Each revenue measure in the investment plan has a dated report beside it, or a note saying which information is missing.</td>
+              <td data-label="What waits">New software. The owner should first see what the current systems can do.</td>
+            </tr>
+            <tr>
+              <td>Quarter 1: one set of definitions</td>
+              <td data-label="What RevOps does">Puts in writing the exit criteria the sales leader already applies to each stage. Drafts one definition each for customer, booking and renewal. Matches last quarter's closed deals to Finance's records. Keeps a dated log of every change to a definition.</td>
+              <td data-label="What the sales leader or CEO decides">The sales leader approves the customer and renewal definitions, what a seller must record and what evidence moves a deal out of each stage. Finance approves the booking definition.</td>
+              <td data-label="What the CEO can check at the end">Two people pull the pipeline total separately on the same day and get the same figure. Every difference between closed deals and Finance's records is listed with a reason. A sample of open deals shows the evidence each stage requires.</td>
+              <td data-label="What waits">New dashboards and marketing attribution, until sellers are using the approved definitions.</td>
+            </tr>
+            <tr>
+              <td>Quarter 2: a weekly forecast routine</td>
+              <td data-label="What RevOps does">Totals the pipeline by source of growth on the same day each week. Records the date and amount of each commit (what the sales leader expects to book that quarter) and who made it. Lists stale deals and moved close dates for managers. Takes over CRM and report administration and the commission file check.</td>
+              <td data-label="What the sales leader or CEO decides">The sales leader makes the commit and decides which deals to remove after reviewing the list with sales managers.</td>
+              <td data-label="What the CEO can check at the end">How the sales leader's weekly reporting hours compare with the baseline week. The weekly commits saved so far are complete, ready to compare with the result once Finance closes the first full fiscal quarter.</td>
+              <td data-label="What waits">Forecasting software, until a full quarter of weekly commits shows what the routine misses.</td>
+            </tr>
+            <tr>
+              <td>Quarter 3: next year's sales plan</td>
+              <td data-label="What RevOps does">Calculates conversion rates and time to close by segment from the deals recorded under the approved definitions. Models seller capacity, allowing for the time a new hire needs to reach full productivity. Prepares territory and quota options.</td>
+              <td data-label="What the sales leader or CEO decides">The sales leader proposes territories, quotas and how many sellers to hire and when. The CEO approves the plan and puts the hiring cost into the budget.</td>
+              <td data-label="What the CEO can check at the end">How many sellers the plan needs, and which company record each assumption came from. If deals take longer than a quarter to close, too few will have closed to give a reliable conversion rate, and the plan should say so.</td>
+              <td data-label="What waits">Any territory change the sales leader has not approved.</td>
+            </tr>
+            <tr>
+              <td>Quarter 4: written instructions</td>
+              <td data-label="What RevOps does">Writes the steps for the weekly and month-end work. Checks who uses each tool before it renews. Loads the approved plan into the systems sellers and managers use.</td>
+              <td data-label="What the sales leader or CEO decides">The CEO and sales leader go through the work that has no owner and decide whether the function needs a second person.</td>
+              <td data-label="What the CEO can check at the end">A colleague follows the written month-end steps without help and gets the same totals as the RevOps owner for the same period.</td>
+              <td data-label="What waits">A second hire, until <a href="#test">the ownership test</a> shows recurring work that nobody has time to do.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">This plan is Revenue Bench's own guidance, with no study behind it, and it does not promise how long each step takes. Revenue Bench is paid when a role is filled, so its interest points toward a hire. The advice to wait on a second one runs against that interest.</p>
+
+      <h2 id="order">What changes the order?</h2>
+      <p>Change the order in any of these four situations.</p><ul><li><strong>An acquisition closes during the year.</strong> Settle who leads the combined sales team first, because that person approves the shared definitions. Then agree what counts as a customer and an open deal across both companies before you combine the pipelines. <a href="sales-team-integration-after-add-on-acquisition.html">Integrating two sales teams</a> covers the decisions around it.</li><li><strong>Annual planning falls in the first half.</strong> Prepare the sales plan when the budget is due, from the history you have, and mark which assumptions are estimates.</li><li><strong>The sales leader leaves.</strong> The CEO appoints one person to call the forecast until the new leader starts. Keep using the approved definitions, and hold any change to them until the new leader can approve it.</li><li><strong>The company already had RevOps when the fund bought it.</strong> Run <a href="hiring-revenue-operations-and-enablement.html#inherited">the inherited-layer diagnostic</a> first. It shows whether the function needs an owner, a new reporting line or more people.</li></ul>
+
+      <h2 id="ownership">What does private equity ownership add to the job?</h2>
+      <p>A fund often reads several companies side by side, and it can count things differently from the company it owns. A fund might count a business with several locations as one customer, while the sales team counts each location that signs its own contract. RevOps keeps both counts and a written record of how one converts to the other.</p>
+      <p class="artifact-label">What private equity ownership adds to each area</p>
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="What private equity ownership adds to each area" tabindex="0">
+        <table class="rb-table decision-table" id="ownership-table">
+          <caption class="vh">Eight areas of revenue operations work at a PE-backed company, with what RevOps does in the first year, what private equity ownership adds, and who decides.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area of work</th>
+              <th scope="col">What RevOps does in the first year</th>
+              <th scope="col">What private equity ownership adds</th>
+              <th scope="col">Who decides</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Definitions and the CRM record</td>
+              <td data-label="What RevOps does in the first year">Turns each approved stage rule into required fields, and checks a sample of deals for the evidence sellers entered.</td>
+              <td data-label="What private equity ownership adds">The fund may use common definitions across its companies. Keep a written record of how each company definition matches the fund's version.</td>
+              <td data-label="Who decides">The sales leader approves sales definitions and required fields. Finance decides how to count bookings and recognize revenue. The CEO agrees with the fund how the two sets of definitions match.</td>
+            </tr>
+            <tr>
+              <td>Forecast records</td>
+              <td data-label="What RevOps does in the first year">From Quarter 2, saves each dated commit with the deals behind it, and records the final bookings once Finance closes the period.</td>
+              <td data-label="What private equity ownership adds">The board compares the sales leader's call with the investment plan, so both amounts need to cover the same period and be counted the same way.</td>
+              <td data-label="Who decides">The sales leader calls the forecast and decides which deals to include. Finance confirms the result for the period.</td>
+            </tr>
+            <tr>
+              <td>Pipeline by source of growth</td>
+              <td data-label="What RevOps does in the first year">Classifies each open deal by where the growth comes from. In a renewal, separates added volume from a price increase on the original volume.</td>
+              <td data-label="What private equity ownership adds">The investment plan may split growth across new customers, existing customers, price changes and acquisitions. Report the pipeline on the same split.</td>
+              <td data-label="Who decides">The sales leader approves how sellers classify opportunities. Finance decides how to account for price changes and growth from acquisitions.</td>
+            </tr>
+            <tr>
+              <td>Renewals and customer retention</td>
+              <td data-label="What RevOps does in the first year">Lists each renewal with its date, value and owner. Records whether the customer renewed, reduced or left.</td>
+              <td data-label="What private equity ownership adds">The investment plan may set a target for revenue kept from existing customers. Calculate it the same way each period and state whether price increases are included.</td>
+              <td data-label="Who decides">The leader responsible for renewals calls the renewal forecast. Finance confirms the revenue.</td>
+            </tr>
+            <tr>
+              <td>Territories, quotas and seller capacity</td>
+              <td data-label="What RevOps does in the first year">Models territory and quota options using recent conversion rates and time to close. Includes each new seller's start date and time to full productivity.</td>
+              <td data-label="What private equity ownership adds">Each hire has to fit the annual budget. Where the board approves that budget, the hiring cost goes to the board with it. A later start leaves a new seller fewer months to contribute that year.</td>
+              <td data-label="Who decides">The sales leader sets territory and quota policy and proposes hires. The CEO approves the sales plan and hiring schedule.</td>
+            </tr>
+            <tr>
+              <td>Commission data</td>
+              <td data-label="What RevOps does in the first year">Checks the credited seller and amount against the pay plan. Sends exceptions to the sales leader, then sends Finance the file with each exception and how it was resolved.</td>
+              <td data-label="What private equity ownership adds">A pay plan change may need the board's approval. Keep the approval and its effective date with each version of the rules.</td>
+              <td data-label="Who decides">The sales leader resolves questions about sales credit under the approved plan. The CEO resolves any that affect the sales leader's own pay. Finance authorizes and pays commissions.</td>
+            </tr>
+            <tr>
+              <td>Software and access</td>
+              <td data-label="What RevOps does in the first year">Records the administrator for each system, checks who uses each tool before renewal, and updates access when employees change jobs.</td>
+              <td data-label="What private equity ownership adds">An acquired company can arrive with a second CRM. Match customer records across both before the pipeline reports are combined.</td>
+              <td data-label="Who decides">The sales leader decides what sellers must record in each system. The CEO approves any decision to combine systems.</td>
+            </tr>
+            <tr>
+              <td>Records a future acquirer will ask for</td>
+              <td data-label="What RevOps does in the first year">Saves dated definitions from Quarter 1 and weekly forecast history from Quarter 2. Keeps a link from each closed deal to its contract and customer record.</td>
+              <td data-label="What private equity ownership adds">An acquirer may trace past pipeline reports to the contracts and deal records behind them. <a href="sales-team-due-diligence.html#pipeline">Six data-room tests for pipeline quality</a> sets out the checks an acquirer can run.</td>
+              <td data-label="Who decides">The CEO decides which records to release, with the board and the company's counsel. The sales leader confirms the pipeline history, and Finance confirms the bookings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">This table is Revenue Bench's own guidance, with no study behind it. What needs the board's approval depends on the company's own governance documents.</p>
+
+      <h2 id="test">How do you check that the work has an owner?</h2>
+      <p>This ownership test is Carlos Garrido's. Applied to RevOps, it takes three steps.</p><ol><li><strong>Write one person's name beside each recurring task.</strong> Preparing the commission file and approving the payment go on separate lines, because responsibility passes to Finance between them.</li><li><strong>Ask that person when they last did it, and what changed as a result.</strong> For a corrected sales credit, ask to see the original entry and the revised file.</li><li><strong>Review every blank line with the sales leader.</strong> Decide whether the work still needs doing and how often it comes due. Assign any task that still needs doing to someone who has the time. If nobody does, add it to the case for a second person.</li></ol><p>Run it when the owner starts and again before you approve a second hire.</p>
+
+      <h2 id="judge">How do you judge the function after a year?</h2>
+      <p>Read four records at the end of the year. The first needs the baseline week you saved before the RevOps owner started.</p><ul><li><strong>The reporting time log.</strong> Compare the hours the sales leader spent on reports in the baseline week with a comparable week at year-end.</li><li><strong>The forecast history.</strong> Take the commit from the same week of each quarter and put it beside the bookings Finance recorded for that quarter.</li><li><strong>The sales plan.</strong> Pick one assumption, such as how long a new seller takes to become productive, and check it against the start dates and sales records of recent hires.</li><li><strong>The month-end reconciliation.</strong> Compare a colleague's totals, produced from the written steps, with the RevOps owner's totals for the same month.</li></ul><p>Revenue Bench publishes no benchmark for these four. A missed forecast on its own says little about RevOps, since the sales leader makes the call.</p>
+
+      <h2 id="people">Who should do the work?</h2>
+      <p>An outside specialist can take on a defined project with an end date, such as a CRM rebuild. The definitions need one owner inside the company, who can be a new hire or an existing employee with the time and the authority to hold them. This page leaves open whether a shared or outside arrangement can carry part of the weekly work.</p><p><a href="hiring-revenue-operations-and-enablement.html#supply">The supply routes table</a> sets out each route and who it answers to. If you decide to hire, <a href="hiring-revenue-operations-and-enablement.html#selection">the RevOps work samples</a> show how to select the person. Revenue Bench is paid when a role is filled, so its interest points toward a permanent hire.</p>
+
+      <h2 id="limits">What this page does not decide</h2>
+      <p>This page starts once the company has decided to give RevOps an owner. It does not decide <a href="revops-hire-or-sales-leader-portfolio-company.html">whether to hire RevOps or a sales leader first</a>, and it does not design the board report. For a forecast that keeps missing, <a href="improving-sales-forecasting-pe-backed-company.html#chain">the forecast chain table</a> finds the step that is failing and who should repair it.</p>
+
+      <div class="method">
+        <h2 id="method">Methodology and sources</h2>
+        <p>The first-year plan, the private equity table and the four year-end records are Revenue Bench's own guidance, written by Carlos Garrido. No study sits behind them, and the page uses no outside statistics.</p><p>Commission files, seller records and coaching notes are confidential employee data. Give access only to the people who need it for the work described here.</p>
+      </div>
+
+      <h2 id="revenue-bench">Where Revenue Bench sits in this</h2>
+      <p>Revenue Bench recruits RevOps leaders and managers as <a href="../private-equity.html#provider-scope">permanent, full-time hires</a>. An operator who has built sales teams screens each RevOps candidate against the written profile. The sales assessment we use for sellers and sales leaders is left out, because it is built for those roles.</p><p>An onboarding coach meets weekly with the hire and the hiring manager for the first 90 days. The replacement guarantee for a RevOps hire runs for 90 days from the start date. If the hire does not work out inside that window, we search again at no additional fee until a hire works out. The remedy is a replacement search, with no refund. Revenue Bench does not place fractional or interim sales leaders.</p>
+    </div>
+
+    <div id="faq" style="margin-top:48px;">
+      <div class="eyebrow">Frequently asked</div>
+      <div class="rule"></div>
+      <h2>Questions about RevOps at a PE-backed company, answered</h2>
+
+      <div class="faq-item">
+        <h3>What does revenue operations do at a PE-backed company?</h3>
+        <p>Revenue operations (RevOps) runs the data, process and planning behind a company's revenue, from first contact through renewal. At a PE-backed company it also keeps the records used to compare results with the investment plan. The sales leader decides which deals count toward the forecast, and Finance confirms what the company booked.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What should RevOps deliver in its first year at a portfolio company?</h3>
+        <p>By year-end you should have written sales definitions, a dated history of weekly forecasts, a sales plan tied to company records and instructions a colleague can follow. Test the instructions by asking a colleague to run the month-end reporting without help, then compare the totals with the ones the RevOps owner produced.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What should a new RevOps hire do first at a portfolio company?</h3>
+        <p>A new hire should first confirm that a dated copy of the current reports has been saved, and save one if it has not. Next, check what each sales stage means and match last quarter's closed deals to Finance's records. Then ask the sales leader to approve the evidence a seller must record before a deal moves to the next stage.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does RevOps add value to a PE-backed company?</h3>
+        <p>RevOps lets the CEO and the board check the assumptions behind a sales plan before they approve the spending. For example, a plan that counts a new seller at full productivity from the first month can be compared with how long recent hires took to get there. RevOps also takes over reporting work the sales leader has been doing. Revenue Bench publishes no figure for the financial effect.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>When should a portfolio company add a second RevOps person?</h3>
+        <p>Add a second person when the ownership test shows recurring work that nobody has time to do. List each task with how often it falls due and the hours it takes, and use that list to write the role. Revenue Bench is paid when a role is filled, so the advice to wait runs against its interest.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Should a PE-backed company use revenue operations consultants or make a permanent hire?</h3>
+        <p>Use a consultant for a defined project with an end date. Someone inside the company has to own the sales definitions and maintain whatever the consultant builds. That owner can be an existing employee with the time and authority, or a new hire. This page leaves open whether a shared or outside arrangement can carry part of the weekly work. Revenue Bench is paid when a role is filled, so its interest points toward a permanent hire.</p>
+      </div>
+    </div>
+
+    <div class="author-box">
+      <img src="../assets/carlos.jpg" alt="Carlos Garrido" />
+      <div>
+        <div class="an">Carlos Garrido</div>
+        <div class="at">Co-Founder, Revenue Bench. An investment banker and growth advisor for more than 30 years. His work has supported $3B+ in client revenue and $6B+ in client exits. Founder of Performance Edge, owner of Sandler Miami, a Vistage Chair.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <div class="eyebrow">Related guides</div>
+      <div class="rule"></div>
+      <div class="related">
+        <a class="rel" href="hiring-revenue-operations-and-enablement.html"><div class="k">Role design</div><div class="t">Hiring RevOps and sales enablement: scope and sequence</div></a>
+        <a class="rel" href="revops-hire-or-sales-leader-portfolio-company.html"><div class="k">Private equity</div><div class="t">RevOps hire or sales leader: which a portfolio company should hire first</div></a>
+        <a class="rel" href="improving-sales-forecasting-pe-backed-company.html"><div class="k">Private equity</div><div class="t">Improving sales forecasting at a PE-backed company</div></a>
+        <a class="rel" href="first-100-days-portfolio-sales-team.html"><div class="k">Private equity</div><div class="t">The first 100 days: rebuilding a portfolio company's sales team</div></a>
+        <a class="rel" href="sales-team-due-diligence.html"><div class="k">Private equity</div><div class="t">Sales team due diligence for private equity buyers</div></a>
+        <a class="rel" href="sales-team-integration-after-add-on-acquisition.html"><div class="k">Private equity</div><div class="t">Integrating two sales teams after an add-on acquisition</div></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section cta-band bg-navy">
+  <div class="container center maxw-680 mx-auto reveal">
+    <div class="eyebrow">Permanent revenue hires</div>
+    <div class="rule"></div>
+    <h2 style="color:#fff;font-size:clamp(30px,4vw,44px);">Hire the person who will run your revenue operations.</h2>
+    <p class="lead" style="margin:16px auto 28px;">Revenue Bench recruits RevOps leaders and managers, sales leaders and sellers as permanent, full-time hires for private equity portfolio companies.</p>
+    <a href="../contact.html" class="btn btn-gold">Find your next hire <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></div>
+        <p class="note" style="margin-top:10px;max-width:300px;">Specialized recruitment for the revenue engine. Sellers, leaders, enablement, and RevOps.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../for-employers.html">For Employers</a>
+        <a href="../for-candidates.html">For Candidates</a>
+        <a href="../private-equity.html">Private Equity</a>
+        <a href="../guides.html">Insights</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>A founder-led firm.</p>
+      <p>&copy; 2026 Revenue Bench. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('burger').addEventListener('click',function(){document.getElementById('nav').classList.toggle('open');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  if(location.search.indexOf('shot')>-1){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+<script defer src="../assets/cursor.js"></script>
+</body>
+</html>
