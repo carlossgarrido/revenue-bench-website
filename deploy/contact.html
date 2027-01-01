@@ -176,7 +176,7 @@
     function mailtoFallback(d){
       var subject='Revenue Bench enquiry: '+d.intent;
       var body='Intent: '+d.intent+'\nName: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+(d.linkedin?'\nLinkedIn: '+d.linkedin:'')+'\n\n'+d.message;
-      window.location.href='mailto:carlos.garrido@sandler.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:hello@revenuebench.io?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     }
     function showSuccess(){
       form.innerHTML='<div class="form-sent"><div class="form-sent-mark">&#10003;</div><h3>Thank you. Your message is in.</h3><p>A founder will reply within one business day. We start with what good looks like in the role.</p></div>';

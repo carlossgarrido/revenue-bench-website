@@ -8,7 +8,8 @@
 # Functions read these env vars (set in the Netlify dashboard, never in code):
 #   RESEND_API_KEY          shared Resend key (same account as Best Sales Team Training)
 #   DATABASE_URL            Neon Postgres connection string (lead storage)
-#   LEAD_NOTIFY_EMAIL       where new-lead emails are sent (default carlos.garrido@sandler.com)
+#   LEAD_NOTIFY_TO          where new-lead emails are sent (default hello@revenuebench.io, the
+#                           founders' Workspace group; replaced LEAD_NOTIFY_EMAIL on 2027-01-01)
 #   LEAD_FROM               from address for lead emails (default "Revenue Bench <hello@revenuebench.io>")
 #   RESEND_WEBHOOK_SECRET   Svix signing secret for the inbound webhook (whsec_...)
 #   INBOUND_FORWARD_TO      where inbound hello@revenuebench.io mail is forwarded

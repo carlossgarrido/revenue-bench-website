@@ -1,5 +1,13 @@
 # Revenue Bench — Email + Lead Capture Setup
 
+> **Lead notifications go to all three founders since 2027-01-01.** `LEAD_NOTIFY_EMAIL` (which
+> pointed at Carlos's Sandler inbox) is replaced by `LEAD_NOTIFY_TO`, defaulting in code to
+> `hello@revenuebench.io`, the Workspace group that delivers to carlos@, steve@ and eddie@. Both
+> `submit-lead.mjs` and `submit-burn.mjs` use it, the contact form's mailto fallback now points at
+> hello@ too, and the prospect-facing reply_to on the burn calculator follows it. Any stale
+> `LEAD_NOTIFY_EMAIL` value left in the Netlify dashboard is inert. References to LEAD_NOTIFY_EMAIL
+> below are history.
+
 > **Inbound moved to Google Workspace on 2026-12-06.** The root MX is now `smtp.google.com`
 > (priority 1) and the Resend inbound MX (`inbound-smtp.us-east-1.amazonaws.com`) is deleted, so
 > `/api/inbound` no longer receives mail. `hello@revenuebench.io` is a Workspace group that delivers

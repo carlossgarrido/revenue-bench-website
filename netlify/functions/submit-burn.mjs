@@ -9,13 +9,15 @@
 // validated numeric inputs. Client-sent strings never reach email HTML except
 // name/company, which are escaped.
 //
-// Env: RESEND_API_KEY, LEADS_DATABASE_URL, LEAD_NOTIFY_EMAIL, LEAD_FROM
+// Env: RESEND_API_KEY, LEADS_DATABASE_URL, LEAD_NOTIFY_TO, LEAD_FROM
 // (same contract as submit-lead.mjs; see its header for the LEADS_DATABASE_URL
 // history. Edit env values in the Netlify dashboard UI, never the CLI.)
+// LEAD_NOTIFY_TO (2027-01-01) replaced LEAD_NOTIFY_EMAIL so notifications reach
+// all three founders via the hello@ Workspace group by default (Carlos's call).
 import { neon } from '@neondatabase/serverless';
 import { escapeHtml } from './_lib/escape.mjs';
 
-const NOTIFY_EMAIL = process.env.LEAD_NOTIFY_EMAIL || 'hello@revenuebench.io';
+const NOTIFY_EMAIL = process.env.LEAD_NOTIFY_TO || 'hello@revenuebench.io';
 const LEAD_FROM = process.env.LEAD_FROM || 'Revenue Bench <hello@revenuebench.io>';
 
 function json(body, status = 200) {

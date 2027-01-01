@@ -3,7 +3,7 @@
 // (best effort). The front-end falls back to mailto if this returns non-2xx,
 // so a lead is never lost even before the env vars below are configured.
 //
-// Env: RESEND_API_KEY, LEADS_DATABASE_URL, LEAD_NOTIFY_EMAIL, LEAD_FROM
+// Env: RESEND_API_KEY, LEADS_DATABASE_URL, LEAD_NOTIFY_TO, LEAD_FROM
 //
 // NOTE (2026-09-20): this used to be DATABASE_URL, but this site's Netlify
 // deploys kept baking in a stale value under that key no matter how many
@@ -17,7 +17,12 @@
 import { neon } from '@neondatabase/serverless';
 import { escapeHtml } from './_lib/escape.mjs';
 
-const NOTIFY_EMAIL = process.env.LEAD_NOTIFY_EMAIL || 'carlos.garrido@sandler.com';
+// LEAD_NOTIFY_TO (2027-01-01) replaced LEAD_NOTIFY_EMAIL, which pointed leads at
+// Carlos's Sandler inbox alone. Default is the hello@ Workspace group, which
+// delivers to all three founders (Carlos's call, 2027-01-01). The rename follows
+// the LEADS_DATABASE_URL precedent above: a fresh name beats fighting a stale
+// env value through the CLI.
+const NOTIFY_EMAIL = process.env.LEAD_NOTIFY_TO || 'hello@revenuebench.io';
 const LEAD_FROM = process.env.LEAD_FROM || 'Revenue Bench <hello@revenuebench.io>';
 
 function json(body, status = 200) {
