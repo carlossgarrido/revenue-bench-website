@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQ9Z9HNDWV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MQ9Z9HNDWV');
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<title>RevOps Board Reporting for PE-Backed Companies | Revenue Bench</title>
+<meta name="description" content="What the revenue section of a PE-backed company's board report should show, who prepares each part, who answers for it and what to ask a RevOps candidate." />
+<link rel="canonical" href="https://revenuebench.io/guides/revops-board-reporting-pe-backed-company" />
+<meta property="og:title" content="RevOps Board Reporting for PE-Backed Companies" />
+<meta property="og:description" content="What the revenue section of a PE-backed company's board report should show, who prepares each part, who answers for it and what to ask a RevOps candidate." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://revenuebench.io/guides/revops-board-reporting-pe-backed-company" />
+<meta property="og:image" content="https://revenuebench.io/og/revops-board-reporting-pe-backed-company.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RevOps Board Reporting for PE-Backed Companies | Revenue Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://revenuebench.io/og/revops-board-reporting-pe-backed-company.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="../assets/site.css" rel="stylesheet" />
+<link href="../assets/article.css" rel="stylesheet" />
+<style>
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:min(1140px,calc(100vw - 40px));margin:10px 0 8px;margin-left:50%;transform:translateX(-50%);padding-bottom:4px;}
+  .decision-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;line-height:1.55;}
+  .decision-table th,.decision-table td{text-align:left;vertical-align:top;padding:16px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);white-space:normal;}
+  .decision-table th:last-child,.decision-table td:last-child{border-right:0;}
+  .decision-table tbody tr:last-child td{border-bottom:0;}
+  .decision-table thead th{background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;line-height:1.4;}
+  .decision-table td{color:var(--ink-mid);}
+  .decision-table td:first-child{font-weight:600;color:var(--navy);}
+  #report-table{min-width:1080px;}
+  #report-table td:nth-child(1){width:17%;}
+  #report-table td:nth-child(2){width:28%;}
+  #report-table td:nth-child(3){width:16%;}
+  #report-table td:nth-child(4){width:15%;}
+  #report-table td:nth-child(5){width:24%;}
+  #order-table{min-width:1000px;}
+  #order-table td:nth-child(1){width:17%;}
+  #order-table td:nth-child(2){width:17%;}
+  #order-table td:nth-child(3){width:38%;}
+  #order-table td:nth-child(4){width:28%;}
+  #candidate-table{min-width:1080px;}
+  #candidate-table td:nth-child(1){width:16%;}
+  #candidate-table td:nth-child(2){width:30%;}
+  #candidate-table td:nth-child(3){width:29%;}
+  #candidate-table td:nth-child(4){width:25%;}
+  .artifact-label{margin:12px 0 8px;font-size:13.5px;font-weight:600;color:var(--gold-deep);}
+  .table-caption{margin:12px 0 18px;font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
+  .decision-table .mid{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .table-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  .method{background:var(--parchment);border-radius:12px;padding:26px 28px;margin-top:28px;}
+  .method h2{font-size:19px;margin-top:0;margin-bottom:10px;}
+  .method p{font-size:14.5px;line-height:1.7;color:var(--ink-mid);margin-bottom:10px;}
+  .method p:last-child{margin-bottom:0;}
+  .author-box{display:flex;gap:16px;align-items:center;background:var(--parchment);border-radius:12px;padding:18px 20px;margin-top:34px;}
+  .author-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+  .author-box .an{font-weight:600;color:var(--navy);font-size:15.5px;}
+  .author-box .at{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px;}
+  @media screen and (max-width:640px){
+    .table-scroll{width:calc(100vw - 24px);}
+    .author-box{align-items:flex-start;}
+  }
+  @media screen and (max-width:760px){
+    #report-table tr:last-child{border-bottom:0;}
+    #report-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    #report-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    #report-table td:last-child{padding-bottom:0;}
+    #order-table tr:last-child{border-bottom:0;}
+    #order-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    #order-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    #order-table td:last-child{padding-bottom:0;}
+    #candidate-table tr:last-child{border-bottom:0;}
+    #candidate-table td:first-child{font-size:17px;color:var(--navy);font-weight:600;padding:0 0 10px;}
+    #candidate-table td:nth-child(n+2)::before{font-weight:700;color:var(--navy);}
+    #candidate-table td:last-child{padding-bottom:0;}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "RevOps board reporting at a PE-backed company: what the board needs and who prepares it",
+  "description": "What the revenue section of a PE-backed company's board report should show, who prepares each part, who answers for it and what to ask a RevOps candidate.",
+  "author": {
+    "@type": "Person",
+    "name": "Carlos Garrido",
+    "jobTitle": "Co-Founder, Revenue Bench",
+    "description": "An investment banker and growth advisor for more than 30 years. His work has supported $3B+ in client revenue and $6B+ in client exits. Founder of Performance Edge, owner of Sandler Miami, a Vistage Chair."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://revenuebench.io/#organization",
+    "name": "Revenue Bench",
+    "url": "https://revenuebench.io"
+  },
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://revenuebench.io/guides/revops-board-reporting-pe-backed-company"
+  },
+  "image": "https://revenuebench.io/og/revops-board-reporting-pe-backed-company.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the board of a PE-backed company need from RevOps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The board needs dated records it can check: what the sales leader expected to book and when, the open pipeline, customer renewals, the number of sellers in place and any change in how something is counted. RevOps prepares those records. Finance confirms bookings and revenue, and the sales leader answers the board's questions about the forecast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should prepare the revenue section of a board report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RevOps prepares the forecast history, pipeline, renewals, seller count and log of changed definitions. Human resources helps confirm the seller count. Finance prepares the comparison with the budget and the investment plan. The sales leader and the leader responsible for renewals write the explanations. The CEO owns the finished report and writes any request for a decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should RevOps report to the board?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Follow the meeting schedule and deadlines for board materials in the company's governance documents. The CEO agrees with the board what each report covers, and the fund may ask for its own report between meetings. Set each preparation date by working back from the day the board materials are due. RevOps saves the forecast every week, so the forecast history is ready whenever a report is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the head of RevOps present to the board?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CEO and the board agree who attends. The head of RevOps can explain how a figure was prepared and where it came from. When a director asks why bookings fell short or whether the quarter will reach its target, the sales leader answers. The leader responsible for renewals answers for the renewal forecast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good interview question for a RevOps hire who will prepare board reports?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask what the candidate would do if a senior executive wanted last quarter's forecast changed to match the result the day before the board materials go out. A strong candidate keeps the saved forecast, offers to add an explanation beside it and takes the disagreement to the CEO. Ask how they would handle the same request from the CEO. The saved forecast should stay unchanged then too, with the concern put in writing and the head of Finance told."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should you do when the CRM and Finance show different revenue figures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First check whether both figures measure the same thing. A CRM can show the value of signed orders while Finance reports recognized revenue. Then compare the same orders over the same period. RevOps and Finance list each difference with a reason. Finance confirms the bookings and revenue that go in the board report."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://revenuebench.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://revenuebench.io/guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "RevOps board reporting",
+      "item": "https://revenuebench.io/guides/revops-board-reporting-pe-backed-company"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-nav" id="nav">
+  <a href="../index.html" class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></a>
+  <nav class="nav-links">
+    <a href="../for-employers.html">For Employers</a>
+    <a href="../for-candidates.html">For Candidates</a>
+    <a href="../private-equity.html">Private Equity</a>
+    <a href="../guides.html">Insights</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="btn btn-navy nav-cta">Find your next hire</a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu" id="burger">&#9776;</button>
+</header>
+
+<section class="art-hero bg-cream">
+  <div class="container" style="max-width:820px;">
+    <div class="crumb"><a href="../index.html">Home</a> / <a href="../guides.html">Insights</a> / <span>RevOps board reporting</span></div>
+    <div class="eyebrow">Private equity</div>
+    <h1>RevOps board reporting at a PE-backed company: what the board needs and who prepares it</h1>
+    <div class="art-meta"><span>By Carlos Garrido, Co-Founder, Revenue Bench</span><span class="dot"></span><span>January 1, 2027</span><span class="dot"></span><span>15 min read</span></div>
+    <p class="deck"><strong>The board of a PE-backed company needs the revenue section of its report to answer eight questions from records it can check, and revenue operations (RevOps) prepares the sales records behind six of them.</strong> The sales leader answers for the forecast, the pipeline and the sales team. Finance confirms the results, and the CEO owns the report.</p>
+  </div>
+</section>
+
+<section class="section bg-cream" style="padding-top:24px;">
+  <div class="container" style="max-width:820px;">
+
+    <div class="prose">
+      <h2 id="answer">The answer first</h2>
+      <p>The board needs to see bookings and revenue against the plan, how the last forecast compared with the result, and what the sales leader expects to book this quarter. It also needs the pipeline for the next two quarters, customer renewals, the number of sellers in place, any change in how something is counted, and the decision management wants. The same content applies whether the company calls it a board report, a board deck or a board pack.</p><p>RevOps saves each dated forecast and prepares the pipeline, renewal and seller records. Finance closes the books and confirms the result. The sales leader owns the revenue target, calls the forecast and explains a miss. The commit is the amount that leader expects to book in the quarter. The leader responsible for renewals calls the renewal forecast and answers for it. The CEO brings any decision to the board with a recommendation.</p>
+    </div>
+
+    <div class="takeaways">
+      <h2>Takeaways</h2>
+      <ul>
+        <li>For each line of the revenue section, write down who prepares it and which one person answers for it.</li>
+        <li>Before the quarter starts, pick the week whose forecast you will compare with the result, and keep a dated copy of that forecast.</li>
+        <li>Show how much renewal growth came from price increases and how much came from added volume.</li>
+        <li>Find out why the last report was late before you open a RevOps search. Only one of the three causes on this page can call for a RevOps hire.</li>
+      </ul>
+    </div>
+
+    <div class="toc-inline">
+      <h2 class="toc-title">In this guide</h2>
+      <ol>
+        <li><a href="#answer">The answer first</a></li>
+        <li><a href="#questions">What does the board need to know about revenue?</a></li>
+        <li><a href="#order">In what order should the report be prepared?</a></li>
+        <li><a href="#leave-out">What should stay out of the board report?</a></li>
+        <li><a href="#definitions">What do you do when a definition changes?</a></li>
+        <li><a href="#hire">Does a late board report mean you need a RevOps hire?</a></li>
+        <li><a href="#candidate">What should you ask a RevOps candidate about board reporting?</a></li>
+        <li><a href="#limits">What this page does not decide</a></li>
+        <li><a href="#method">Methodology and sources</a></li>
+        <li><a href="#revenue-bench">Where Revenue Bench sits in this</a></li>
+        <li><a href="#faq">Questions about RevOps board reporting, answered</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+      <h2 id="questions">What does the board need to know about revenue?</h2>
+      <p>Bookings and revenue are different figures. An order can count toward bookings before the company ships the product or performs the service, and Finance applies the company's accounting policy to determine when it becomes revenue. Label each figure in the report as one or the other.</p><p>Agree in advance <a href="improving-sales-forecasting-pe-backed-company.html#measure">which week's forecast to compare with the result</a>, and use the same week every quarter.</p>
+      <p class="artifact-label">The revenue section of the board report</p>
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="The revenue section of the board report" tabindex="0">
+        <table class="rb-table decision-table" id="report-table">
+          <caption class="vh">Eight questions a board asks about revenue, with what the report shows, who prepares it, who answers for it and what to check before it goes out.</caption>
+          <thead>
+            <tr>
+              <th scope="col">What the board asks</th>
+              <th scope="col">What the report shows</th>
+              <th scope="col">Who prepares it</th>
+              <th scope="col">Who answers for it</th>
+              <th scope="col">What to check before it goes out</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Are we on the revenue plan?</td>
+              <td data-label="What the report shows">Bookings and revenue for the period and the year to date, beside the same dates last year, the annual budget and the investment plan. Finance's current outlook for the full year sits on the next line, with the date it was prepared.</td>
+              <td data-label="Who prepares it">Finance prepares the comparison.</td>
+              <td data-label="Who answers for it">The CEO answers.</td>
+              <td data-label="What to check before it goes out">The results and both plans cover the same dates and the same businesses, including any company acquired during the year.</td>
+            </tr>
+            <tr>
+              <td>How did the last forecast compare with what we booked?</td>
+              <td data-label="What the report shows">The commit from the agreed week, who called it, the bookings Finance confirmed, and the difference between them. Earlier quarters sit beside it in the same form.</td>
+              <td data-label="Who prepares it">RevOps supplies the commit. Finance supplies the result.</td>
+              <td data-label="Who answers for it">The sales leader answers.</td>
+              <td data-label="What to check before it goes out">The commit in the report matches the copy RevOps saved on the day it was called.</td>
+            </tr>
+            <tr>
+              <td>What do we expect to book this quarter?</td>
+              <td data-label="What the report shows">The current commit, the date the sales leader called it, and the largest deals it depends on.</td>
+              <td data-label="Who prepares it">RevOps prepares the record.</td>
+              <td data-label="Who answers for it">The sales leader calls the forecast and answers for it.</td>
+              <td data-label="What to check before it goes out">Each of those large deals has an expected order date the customer has confirmed, or a note saying it has not.</td>
+            </tr>
+            <tr>
+              <td>Is there enough pipeline for the next two quarters?</td>
+              <td data-label="What the report shows">Open pipeline for each quarter beside the bookings still needed to reach its target. Split it by new customers, existing customers and price increases, and show deals that came with an acquired company on their own line. Show the stage and age of the deals, and how many close dates moved since the last report.</td>
+              <td data-label="Who prepares it">RevOps calculates the totals.</td>
+              <td data-label="Who answers for it">The sales leader answers.</td>
+              <td data-label="What to check before it goes out">A second person calculates the same total from the saved copy of the deal records.</td>
+            </tr>
+            <tr>
+              <td>Are customers staying?</td>
+              <td data-label="What the report shows">Renewals due in the period, and how many renewed, reduced, left or are still undecided, with the value of each group. Customers who left or cut their orders outside a renewal are listed too. Price increases are shown apart from added volume. The forecast for next quarter's renewals sits beside the result.</td>
+              <td data-label="Who prepares it">RevOps prepares the figures. Finance confirms the revenue.</td>
+              <td data-label="Who answers for it">The leader responsible for renewals answers.</td>
+              <td data-label="What to check before it goes out">Each lost or reduced customer traces to a contract or to its order history.</td>
+            </tr>
+            <tr>
+              <td>Do we have the sellers the plan assumes?</td>
+              <td data-label="What the report shows">The number of sellers in place against the plan, how many are still building to full productivity, and which roles are open.</td>
+              <td data-label="Who prepares it">RevOps and human resources prepare the count.</td>
+              <td data-label="Who answers for it">The sales leader answers.</td>
+              <td data-label="What to check before it goes out">Start dates match the employment records, and open roles are left out of current capacity.</td>
+            </tr>
+            <tr>
+              <td>Has anything been counted differently?</td>
+              <td data-label="What the report shows">Each changed definition, the date it took effect, who approved it and how it changed the result.</td>
+              <td data-label="Who prepares it">RevOps keeps the change log.</td>
+              <td data-label="Who answers for it">The person who approved the change answers.</td>
+              <td data-label="What to check before it goes out">The result calculated both ways differs by the amount in the log.</td>
+            </tr>
+            <tr>
+              <td>What do you need us to decide?</td>
+              <td data-label="What the report shows">The decision, the options management considered and the one it recommends.</td>
+              <td data-label="Who prepares it">The CEO writes the request.</td>
+              <td data-label="Who answers for it">The CEO answers.</td>
+              <td data-label="What to check before it goes out">Directors can find the evidence for the recommendation in the same report.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">This table is Revenue Bench's own guidance, with no study behind it. Add a line when the investment plan depends on a measure that is missing here, such as signed orders that have not yet become revenue, revenue from the largest customers, or gross margin. Write down who prepares it and who answers for it.</p>
+      <p>The sales leader can explain the forecast line in this form: "In week [number] I called [amount]. We booked [amount]. The difference came from [deals]. Next quarter I will change [action]."</p><p>If the company has no saved forecasts, check past board reports and dated emails for the forecast as it was given at the time. If you find none, leave that line blank in the first report and say when the first comparison will be ready. Save the commit for the current quarter now. A past forecast rebuilt from memory gives directors nothing they can check.</p>
+
+      <h2 id="order">In what order should the report be prepared?</h2>
+      <p>Set each date by working back from the day the board materials are due. The fund may also ask for a report of its own between meetings. Prepare both from the same saved records. Note any line where the fund's definition differs from the company's, and mark a result as preliminary if Finance has not closed the period.</p><p>If <a href="improving-sales-forecasting-pe-backed-company.html#chain">the forecast itself keeps missing</a>, a better report will not repair it. Trace the miss from the seller's deal record to the sales leader's call. Keep every past report with the records behind it, because a future acquirer may <a href="sales-team-due-diligence.html#pipeline">test the pipeline history against the deal records</a>.</p>
+      <p class="artifact-label">From the end of the period to the follow-up after the meeting</p>
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="From the end of the period to the follow-up after the meeting" tabindex="0">
+        <table class="rb-table decision-table" id="order-table">
+          <caption class="vh">Six steps in preparing the revenue section, with who does each, what they do and how you know it is finished.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Who does it</th>
+              <th scope="col">What they do</th>
+              <th scope="col">How you know it is finished</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Save the records</td>
+              <td data-label="Who does it">RevOps</td>
+              <td data-label="What they do">Saves a dated copy of the closed deals, the open pipeline, the renewals list and the list of sellers at the end of the last day of the period. Pulls the commit saved in the agreed week.</td>
+              <td data-label="How you know it is finished">The copies carry that day's date, and later changes to a deal do not alter them.</td>
+            </tr>
+            <tr>
+              <td>Confirm the result</td>
+              <td data-label="Who does it">Finance</td>
+              <td data-label="What they do">Closes the books and confirms revenue under the company's accounting policy. Confirms bookings under the definition Finance approved.</td>
+              <td data-label="How you know it is finished">Revenue in the report matches the closed books. Bookings match the signed orders dated inside the period.</td>
+            </tr>
+            <tr>
+              <td>Reconcile the CRM with Finance</td>
+              <td data-label="Who does it">RevOps and Finance</td>
+              <td data-label="What they do">List every difference between the saved copy of closed deals and the bookings Finance confirmed, with a reason for each.</td>
+              <td data-label="How you know it is finished">The listed differences add up to the gap between the two totals.</td>
+            </tr>
+            <tr>
+              <td>Explain the result</td>
+              <td data-label="Who does it">The sales leader and the leader responsible for renewals</td>
+              <td data-label="What they do">Each writes what happened against the forecast and what will change next quarter. The sales leader calls the commit for the current quarter, and RevOps saves it with the date.</td>
+              <td data-label="How you know it is finished">The explanation identifies the deals or renewals behind the difference and the action each leader will take. The current commit is saved.</td>
+            </tr>
+            <tr>
+              <td>Review the report</td>
+              <td data-label="Who does it">The CEO</td>
+              <td data-label="What they do">Reads it as a director would and adds the decision the board needs to make. Settles any disagreement between the sales leader and Finance, except on confirmed bookings and revenue recognition, which stay with Finance.</td>
+              <td data-label="How you know it is finished">Someone who did not prepare the report can find the decision and the evidence for it without help.</td>
+            </tr>
+            <tr>
+              <td>Record the follow-up</td>
+              <td data-label="Who does it">The CEO</td>
+              <td data-label="What they do">Lists each question directors asked at the meeting, who owes the answer and when.</td>
+              <td data-label="How you know it is finished">The next report opens with that list and the status of each answer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">This sequence is Revenue Bench's own guidance, with no study behind it. Keep the saved records after the meeting, including those for a quarter that missed.</p>
+
+      <h2 id="leave-out">What should stay out of the board report?</h2>
+      <p>Leave the following out of the report, and keep the supporting records ready for follow-up questions.</p><ul><li><strong>Confidential employee data.</strong> Exclude seller pay, individual performance reviews and assessment results. If directors need to discuss one person, they do it outside the report. The CEO joins unless the discussion is about the CEO.</li><li><strong>A confidential search.</strong> If the company is replacing its sales leader and that person does not know, keep the search out of the report, because the sales leader helps prepare it. Nothing in the report may state or imply that the leader is staying. If a decision in the report depends on the change, the CEO and the board contact who knows about the search ask the company's counsel which directors to tell. Those directors are told separately, before they decide. <a href="confidential-vp-of-sales-replacement.html">The confidential replacement guide</a> covers who should know and when.</li><li><strong>The full pipeline export.</strong> Show the totals and the largest deals the commit depends on.</li><li><strong>Guesses about cause.</strong> The records show that a close date moved, and the sales leader supplies the reason.</li><li><strong>Activity counts.</strong> Leave out calls and meetings unless directors need them for a decision in the report.</li></ul>
+
+      <h2 id="definitions">What do you do when a definition changes?</h2>
+      <p>Suppose the company used to count each site as a customer and now counts the business that signs the contract. In one report, show the period of the change under both definitions. The log records the new wording, who approved it, the date it took effect and how it changed the count. The sales leader approves sales definitions, and Finance approves the definition of a booking.</p><p>Restate earlier periods wherever the records allow it. If you cannot link older sites to a contracting business, say which periods you could not restate and why. The fund may count customers its own way. Put its definition beside the company's and write down how to convert one count to the other.</p>
+
+      <h2 id="hire">Does a late board report mean you need a RevOps hire?</h2>
+      <p>First check when Finance closed the books. If the close finished too late for the report, the CEO and Finance agree on an earlier close or ask the board for a later due date. A RevOps hire does not repair a late close.</p><p>If the close was on time, look for one of the three causes below. Only the third can call for a RevOps hire. Find where the last report stalled, then <a href="revops-hire-or-sales-leader-portfolio-company.html#order">decide which role to fill first</a>.</p><ol><li><strong>Nobody approved the definitions.</strong> Ask the sales leader to approve the sales definitions, and ask Finance to approve how bookings are recorded. This needs no hire.</li><li><strong>There is no sales leader.</strong> Fill that role first. The CEO appoints one person to call the forecast until the new leader starts.</li><li><strong>The sales leader is assembling the report.</strong> If that leader owns the revenue target, the selling motion is settled and the definitions are approved, give one person responsibility for RevOps. That person can be an existing employee with the time and the authority, or a new hire. <a href="revenue-operations-pe-backed-company.html#year">The first-year plan for RevOps</a> sets out the work that follows.</li></ol><p>Revenue Bench is paid when a role is filled, so its interest points toward a hire. The advice to fix a late close, to approve the definitions or to give the work to an existing employee runs against that interest.</p>
+
+      <h2 id="candidate">What should you ask a RevOps candidate about board reporting?</h2>
+      <p>Ask the candidate to work through the exercises below and explain each answer as they go. They test the judgment that board reporting needs. <a href="hiring-revenue-operations-and-enablement.html#selection">The RevOps work samples</a> test the rest of the role, including how a candidate settles disputed stage definitions.</p><p>Use constructed or sanitized material only. A candidate never receives live customer, pipeline or employee records, and the company does not use the work a candidate produces.</p>
+      <p class="artifact-label">Board reporting exercises for a RevOps candidate</p>
+      <div class="rb-table-wrap table-scroll" role="region" aria-label="Board reporting exercises for a RevOps candidate" tabindex="0">
+        <table class="rb-table decision-table" id="candidate-table">
+          <caption class="vh">Five board reporting exercises for a RevOps candidate, with what a strong answer includes and what a weak answer tells you.</caption>
+          <thead>
+            <tr>
+              <th scope="col">What the role must show</th>
+              <th scope="col">The exercise or question</th>
+              <th scope="col">What a strong answer includes</th>
+              <th scope="col">What a weak answer tells you</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Finding a mismatch</td>
+              <td data-label="The exercise or question">Hand over a constructed one-page revenue section in which the pipeline total and the renewals line cannot both be right. Ask what the candidate would check, and in what order.</td>
+              <td data-label="What a strong answer includes">Checks first whether renewals are counted inside the pipeline total. Then says which deals and contracts they would trace before changing either figure.</td>
+              <td data-label="What a weak answer tells you">A candidate who corrects a total without finding the cause may send the same error out again next quarter.</td>
+            </tr>
+            <tr>
+              <td>Handling a changed definition</td>
+              <td data-label="The exercise or question">The company changes what counts as a customer midyear. Ask how the next report should show it.</td>
+              <td data-label="What a strong answer includes">Shows the period under both definitions, restates earlier periods where the records allow it and says where they do not.</td>
+              <td data-label="What a weak answer tells you">Without a comparison, directors could read a change in counting as growth.</td>
+            </tr>
+            <tr>
+              <td>Keeping the record intact</td>
+              <td data-label="The exercise or question">The day before the board materials go out, a senior executive asks for last quarter's commit to be changed to match the result. Ask what the candidate would do.</td>
+              <td data-label="What a strong answer includes">Keeps the saved commit and offers to add an explanation beside it. Takes the disagreement to the CEO. If the CEO is the one asking, still leaves the saved copy unchanged, puts the disagreement in writing, tells the head of Finance and asks that directors be told. If that fails, uses the company's process for raising a reporting concern.</td>
+              <td data-label="What a weak answer tells you">A candidate who makes the change leaves the board with a forecast history it cannot rely on.</td>
+            </tr>
+            <tr>
+              <td>Writing for a director</td>
+              <td data-label="The exercise or question">Hand over a constructed table of results. Ask for five sentences that a director with no sales background can follow.</td>
+              <td data-label="What a strong answer includes">States what happened and by how much. Leaves the cause to the sales leader where the records do not show it.</td>
+              <td data-label="What a weak answer tells you">A candidate who presents a guess as the cause may do the same in the report.</td>
+            </tr>
+            <tr>
+              <td>Knowing the limit of the role</td>
+              <td data-label="The exercise or question">A director asks the candidate directly whether the company will reach its target this quarter. Ask how they would reply.</td>
+              <td data-label="What a strong answer includes">Gives the commit and the date it was called, then refers the judgment to the sales leader.</td>
+              <td data-label="What a weak answer tells you">If the candidate offers their own forecast, the board hears two forecasts and cannot tell who answers for them.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">These exercises are Revenue Bench's own guidance, with no study behind them. Give every candidate the same material and the same time, and score each answer before you discuss it. Revenue Bench is paid when a role is filled, so its interest points toward a hire.</p>
+
+      <h2 id="limits">What this page does not decide</h2>
+      <p>The company's governance documents decide what needs board approval, how often the board meets and when its materials are due. This page sets no standard for any of them, and it gives no target range for any measure. It leaves open whether a shared team or an outside provider can prepare part of the report. Someone inside the company has to own the definitions. Where the company has no senior revenue leader, <a href="revenue-operating-partner-without-sales-leader.html">a revenue operating partner can help the CEO draft the section</a>.</p>
+
+      <div class="method">
+        <h2 id="method">Methodology and sources</h2>
+        <p>The eight questions, the six steps and the candidate exercises are Revenue Bench's own guidance, written by Carlos Garrido. No study sits behind them, and the page uses no outside statistics.</p><p>Pipeline, renewal and employee records are confidential. Give access only to the people who need it to prepare or review the report.</p>
+      </div>
+
+      <h2 id="revenue-bench">Where Revenue Bench sits in this</h2>
+      <p>Revenue Bench recruits RevOps leaders and managers as <a href="../private-equity.html#provider-scope">permanent, full-time hires</a>. An operator who has built sales teams screens each RevOps candidate against the written profile. We leave out the sales assessment we use for sellers and sales leaders, because it is built for those roles. The exercises on this page are for the hiring company to run.</p><p>An onboarding coach meets weekly with the hire and the hiring manager for the first 90 days. The replacement guarantee for a RevOps hire runs for 90 days from the start date. If the hire does not work out inside that window, we search again at no additional fee until a hire works out. The remedy is a replacement search, with no refund. Revenue Bench does not place fractional or interim sales leaders.</p>
+    </div>
+
+    <div id="faq" style="margin-top:48px;">
+      <div class="eyebrow">Frequently asked</div>
+      <div class="rule"></div>
+      <h2>Questions about RevOps board reporting, answered</h2>
+
+      <div class="faq-item">
+        <h3>What does the board of a PE-backed company need from RevOps?</h3>
+        <p>The board needs dated records it can check: what the sales leader expected to book and when, the open pipeline, customer renewals, the number of sellers in place and any change in how something is counted. RevOps prepares those records. Finance confirms bookings and revenue, and the sales leader answers the board's questions about the forecast.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Who should prepare the revenue section of a board report?</h3>
+        <p>RevOps prepares the forecast history, pipeline, renewals, seller count and log of changed definitions. Human resources helps confirm the seller count. Finance prepares the comparison with the budget and the investment plan. The sales leader and the leader responsible for renewals write the explanations. The CEO owns the finished report and writes any request for a decision.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How often should RevOps report to the board?</h3>
+        <p>Follow the meeting schedule and deadlines for board materials in the company's governance documents. The CEO agrees with the board what each report covers, and the fund may ask for its own report between meetings. Set each preparation date by working back from the day the board materials are due. RevOps saves the forecast every week, so the forecast history is ready whenever a report is needed.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Should the head of RevOps present to the board?</h3>
+        <p>The CEO and the board agree who attends. The head of RevOps can explain how a figure was prepared and where it came from. When a director asks why bookings fell short or whether the quarter will reach its target, the sales leader answers. The leader responsible for renewals answers for the renewal forecast.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is a good interview question for a RevOps hire who will prepare board reports?</h3>
+        <p>Ask what the candidate would do if a senior executive wanted last quarter's forecast changed to match the result the day before the board materials go out. A strong candidate keeps the saved forecast, offers to add an explanation beside it and takes the disagreement to the CEO. Ask how they would handle the same request from the CEO. The saved forecast should stay unchanged then too, with the concern put in writing and the head of Finance told.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What should you do when the CRM and Finance show different revenue figures?</h3>
+        <p>First check whether both figures measure the same thing. A CRM can show the value of signed orders while Finance reports recognized revenue. Then compare the same orders over the same period. RevOps and Finance list each difference with a reason. Finance confirms the bookings and revenue that go in the board report.</p>
+      </div>
+
+    </div>
+
+    <div class="author-box">
+      <img src="../assets/carlos.jpg" alt="Carlos Garrido" />
+      <div>
+        <div class="an">Carlos Garrido</div>
+        <div class="at">Co-Founder, Revenue Bench. An investment banker and growth advisor for more than 30 years. His work has supported $3B+ in client revenue and $6B+ in client exits. Founder of Performance Edge, owner of Sandler Miami, a Vistage Chair.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <div class="eyebrow">Related guides</div>
+      <div class="rule"></div>
+      <div class="related">
+        <a class="rel" href="hiring-revenue-operations-and-enablement.html"><div class="k">Role design</div><div class="t">Hiring RevOps and sales enablement: scope and sequence</div></a>
+        <a class="rel" href="revenue-operations-pe-backed-company.html"><div class="k">Private equity</div><div class="t">Revenue operations at a PE-backed company: the first year</div></a>
+        <a class="rel" href="improving-sales-forecasting-pe-backed-company.html"><div class="k">Private equity</div><div class="t">Improving sales forecasting at a PE-backed company</div></a>
+        <a class="rel" href="revops-hire-or-sales-leader-portfolio-company.html"><div class="k">Private equity</div><div class="t">RevOps hire or sales leader: which a portfolio company should hire first</div></a>
+        <a class="rel" href="revenue-operating-partner-without-sales-leader.html"><div class="k">Private equity</div><div class="t">What a revenue operating partner does without a senior revenue leader</div></a>
+        <a class="rel" href="sales-team-due-diligence.html"><div class="k">Private equity</div><div class="t">Sales team due diligence for private equity buyers</div></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section cta-band bg-navy">
+  <div class="container center maxw-680 mx-auto reveal">
+    <div class="eyebrow">Permanent revenue hires</div>
+    <div class="rule"></div>
+    <h2 style="color:#fff;font-size:clamp(30px,4vw,44px);">Hire the person who will prepare your board's revenue records.</h2>
+    <p class="lead" style="margin:16px auto 28px;">Revenue Bench recruits RevOps leaders and managers, sales leaders and sellers as permanent, full-time hires for private equity portfolio companies.</p>
+    <a href="../contact.html" class="btn btn-gold">Find your next hire <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="wordmark">REVENUE <b>BENCH</b><span class="dot">.</span></div>
+        <p class="note" style="margin-top:10px;max-width:300px;">Specialized recruitment for the revenue engine. Sellers, leaders, enablement, and RevOps.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../for-employers.html">For Employers</a>
+        <a href="../for-candidates.html">For Candidates</a>
+        <a href="../private-equity.html">Private Equity</a>
+        <a href="../guides.html">Insights</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>A founder-led firm.</p>
+      <p>&copy; 2027 Revenue Bench. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('burger').addEventListener('click',function(){document.getElementById('nav').classList.toggle('open');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  if(location.search.indexOf('shot')>-1){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+<script defer src="../assets/cursor.js"></script>
+</body>
+</html>
